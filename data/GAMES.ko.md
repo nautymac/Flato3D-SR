@@ -149,7 +149,7 @@ AGS 게임: 프로필이 없어도 `acsetup.cfg`가 있으면 설치기가 `driv
 
 **Runaway 시리즈** (프로필 없음, 11-03): Pendulo Studios의 세 편을 시험했습니다.
 
-- *A Road Adventure*, *The Dream of the Turtle*: DirectDraw 게임입니다. 장면을 CPU에서 한 장으로 합쳐 보내서, 프레임마다 blit만 하거나 904×840 사각형 하나를 그립니다(시차 0). Blade Runner처럼 층이 없어 Flato3D로는 입체가 되지 않습니다. AI 2D→3D(SRCapture3D) 대상입니다.
+- *A Road Adventure*, *The Dream of the Turtle*: DirectDraw 게임입니다. 장면을 CPU에서 한 장으로 합쳐 보내서, 프레임마다 blit만 하거나 904×840 사각형 하나를 그립니다(시차 0). Blade Runner처럼 층이 없어 Flato3D로는 입체가 되지 않습니다. AI 2D→3D(SRCapture3D) 대상입니다. 11-04에 사용자 설정대로 dgVoodoo(DirectDraw → D3D11)를 깔고 그 D3D11을 WineD3D로 보내 다시 재 보았습니다. 래퍼까지 잘 연결되고 두 눈이 그려지지만, 메뉴 프레임은 게임 그림 전체가 텍스처 하나로 들어온 전체 화면 사각형과 dgVoodoo 워터마크뿐입니다(시차 0). 게임이 그림을 소프트웨어로 합쳐 DirectDraw에 넘기므로 dgVoodoo를 써도 층이 생기지 않습니다.
 - 두 게임은 처음 실행 전에 Video Card Setup이 그래픽 어댑터를 `C:\Windows\RUNAWAY.INI` / `RUNAWAY2.INI`에 적어야 합니다. 없으면 "The screen adapter … was not set up"으로 멈춥니다. 설정 프로그램은 이름 때문에 Windows가 관리자 권한을 요구하지만, `__COMPAT_LAYER=RunAsInvoker`로 실행하면 권한 없이 VirtualStore에 저장되고 게임도 그 값을 읽습니다.
 - 이 exe들의 가져오기 이름 목록에는 이름 대신 묶인 주소가 들어 있습니다. 로더(`version.dll`)와 래퍼의 가져오기 패치가 이것을 이름으로 읽다가 죽어서, 둘 다 주소로 맞추게 고쳤습니다.
 - *A Twist of Fate*(2009): D3D9 → WineD3D, feet 규칙으로 입체가 됩니다(묘지, 배경 +66~−18px). 그림을 1280×720으로 1:1로 그려서, 업스케일 창이 200% 배율에서 2560×1440만 덮습니다. 막힌 전체화면 모드에서 창을 모니터 크기로 키우는 래퍼 수정이 남았습니다. 프로필은 그 뒤에 씁니다.
