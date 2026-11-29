@@ -21,7 +21,7 @@ namespace Flato3D
     // package after it. Every GitHub release gets a new version (raise both before packaging it).
     static class AppInfo
     {
-        public const string Version = "0.3.3";
+        public const string Version = "0.3.4";
         public const string Date = "2026-11-28";
         // One package for both kinds of PC; the folder and zip are named after it.
         public const string Package = "Flato3D-SR";
