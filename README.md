@@ -91,6 +91,7 @@ Hotkeys:
 | Ctrl+F5 / Ctrl+F6 | flat games: move the screen plane nearer / farther |
 | Ctrl+F7 | save the values |
 | Controller: L1+R1 + D-pad | up / down = separation up / down, right / left = screen plane farther / nearer |
+| Ctrl+] / controller: L1+R1 + A | next recommended depth: 60 / 80 / 100 / 120 / 140% of the profile's separation, one step per press |
 | Ctrl+Alt+W | SR display output on/off (off shows the side-by-side picture) |
 | Ctrl+F12 | save both eyes and a draw trace (for analysis) |
 

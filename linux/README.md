@@ -42,6 +42,7 @@ Proton에서 확인된 것:
    - Ctrl+F3 / Ctrl+F4: 분리
    - Ctrl+F5 / Ctrl+F6: 화면 위치
    - Ctrl+F7: 저장
+   - Ctrl+] / 게임패드 L1+R1+A: 다음 추천 깊이(프로필 분리값의 60~140%, 다섯 단계)
 
 다시 설치해도 게임 안에서 Ctrl+F7로 저장한 값은 유지됩니다. 명령줄로도 쓸 수 있습니다.
 ```sh
@@ -86,5 +87,6 @@ Please report results.
    - Ctrl+F3 / Ctrl+F4: separation
    - Ctrl+F5 / Ctrl+F6: screen plane
    - Ctrl+F7: save
+   - Ctrl+] / controller L1+R1+A: next recommended depth (60-140% of the profile's separation, five steps)
 
 Reinstalling keeps the values saved in game with Ctrl+F7. Command line: `--list`, `--install`, `--uninstall` (see above).

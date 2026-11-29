@@ -10,6 +10,8 @@ https://github.com/nautymac/Flato3D-SR
 3. 출력(SR 디스플레이(Acer, Samsung) / 좌우 SBS / 위아래)과 분리값을 정하고 [설치]를 누릅니다.
    게임이 기본 해상도(예: 4K)를 못 쓰거나 글씨가 너무 작으면 [업스케일]을 켜고, 게임은 1920×1080으로 둡니다.
 4. 게임을 평소처럼 실행합니다. Ctrl+F3/F4 분리값, Ctrl+F5/F6 화면 위치, Ctrl+F7 저장, Ctrl+T 3D 켜기/끄기.
+   Ctrl+] 또는 게임패드 L1+R1+A: 추천 깊이로 한 단계씩 넘어갑니다. 프로필의 분리값을 가운데로 60·80·100·120·140%
+   다섯 단계를 돌며, 고른 값은 자동으로 저장됩니다.
 5. [제거]는 설치한 파일을 지우고, 옮겨 두었던 다른 도구의 파일(geo-11, dgVoodoo, ReShade)과 레지스트리를 되돌립니다.
    설치 기록은 게임 exe 옆의 Flato3D_install.json에 남습니다.
 6. 게임을 해 본 뒤 [상태 보고]를 누르고 결과(잘 됨 / 일부 문제 / 안 됨)를 고릅니다. 결과는 게임 목록에 표시됩니다.
@@ -42,6 +44,8 @@ Direct3D 12, Vulkan, 완성 화면 한 장만 내는 게임(DOSBox, ScummVM, 에
 3. Pick the output (SR display (Acer, Samsung) / side by side / top and bottom) and the separation, then [Install].
    If the game cannot use the native resolution (e.g. 4K) or its text is too small, tick [Upscale] and set the game to 1920x1080.
 4. Start the game as usual. Ctrl+F3/F4 separation, Ctrl+F5/F6 screen plane, Ctrl+F7 save, Ctrl+T 3D on/off.
+   Ctrl+] or controller L1+R1+A: the next recommended depth. Five steps, 60/80/100/120/140% of the profile's
+   separation (the profile's value in the middle); the value picked is saved by itself.
 5. [Uninstall] removes the installed files and puts back other tools' files it moved aside (geo-11, dgVoodoo,
    ReShade) and registry values. The record is Flato3D_install.json next to the game exe.
 6. After playing, press [Report status] and choose the result (works / some problems / does not work); the game list

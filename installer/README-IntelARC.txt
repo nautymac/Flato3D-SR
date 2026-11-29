@@ -18,6 +18,8 @@ Flato3D-SR 설치기의 Intel Arc 모드 안내입니다. 3D One 노트북처럼
    아직 이 게임을 모르는 것입니다(재시작 안 함, 또는 등록 실패: 설치기의 게임 정보에 표시됨).
    Ctrl+F3/F4 분리값, Ctrl+F5/F6 화면 위치, Ctrl+F7 저장, Ctrl+T Flato3D 3D 켜기/끄기(끄면 평면 그림이 되므로 그때는
    AstraDepth3D의 3D도 끕니다).
+   Ctrl+] 또는 게임패드 L1+R1+A: 추천 깊이로 한 단계씩 넘어갑니다. 프로필의 분리값을 가운데로 60·80·100·120·140%
+   다섯 단계를 돌며, 고른 값은 자동으로 저장됩니다.
 5. [제거]는 설치한 파일을 지우고, 옮겨 두었던 다른 도구의 파일(geo-11, dgVoodoo, ReShade)과 레지스트리를 되돌리고,
    AstraDepth3D 목록에서도 뺍니다. 설치 기록은 게임 exe 옆의 Flato3D_install.json에 남습니다.
 6. 게임을 해 본 뒤 [상태 보고]를 누르고 결과(잘 됨 / 일부 문제 / 안 됨)를 고릅니다. 결과는 게임 목록에 표시됩니다.
@@ -53,6 +55,8 @@ the lenticular panel. If the mode is detected wrongly, choose Intel Arc (3D One)
    says so).
    Ctrl+F3/F4 separation, Ctrl+F5/F6 screen plane, Ctrl+F7 save, Ctrl+T Flato3D 3D on/off (off is a flat picture:
    turn AstraDepth3D's 3D off then as well).
+   Ctrl+] or controller L1+R1+A: the next recommended depth. Five steps, 60/80/100/120/140% of the profile's
+   separation (the profile's value in the middle); the value picked is saved by itself.
 5. [Uninstall] removes the installed files, puts back other tools' files it moved aside (geo-11, dgVoodoo, ReShade)
    and registry values, and removes the game from the AstraDepth3D list. The record is Flato3D_install.json next to
    the game exe.
