@@ -292,6 +292,22 @@ namespace Flato3D
                 log.AppendLine(L.T("레지스트리: ", "registry: ") + key + " " + name + " = " + Json.Str(e, "value"));
             }
 
+            // WineD3D reads the video memory size from the NVIDIA driver only. On other GPUs (AMD Radeon, Intel) it
+            // falls back to a small guess, refuses textures with "Out of adapter memory" once a game has loaded
+            // that much, and the game crashes on the missing texture (Guns, Gore & Cannoli on a Radeon RX 7600M XT).
+            // "VideoMemorySize" (MB, a string) tells it the size.
+            string memKey = @"HKCU\Software\Wine\AppDefaults\" + Path.GetFileName(exe) + @"\Direct3D";
+            const string memName = "VideoMemorySize";
+            if (route != Route.OpenGL && Gpu.Known && !Gpu.Nvidia && !regs.Any(x => Json.Str((Dictionary<string, object>)x, "key") == memKey && Json.Str((Dictionary<string, object>)x, "name") == memName))
+                using (var k = Registry.CurrentUser.CreateSubKey(memKey.Substring(5)))
+                {
+                    object old = k.GetValue(memName);
+                    regs.Add(new Dictionary<string, object> { { "key", memKey }, { "name", memName }, { "type", "sz" }, { "old", old as string } });
+                    k.SetValue(memName, "4096", RegistryValueKind.String);
+                    log.AppendLine(L.T("WineD3D 비디오 메모리: 4096 MB로 지정 (NVIDIA가 아닌 GPU에서는 WineD3D가 크기를 알지 못함)",
+                                       "WineD3D video memory: set to 4096 MB (WineD3D cannot read the size on GPUs other than NVIDIA)"));
+                }
+
             // laptops with an NVIDIA GPU next to another one: the game runs on the NVIDIA GPU (Windows graphics
             // setting "high performance"), the only GPU Flato3D is supported on
             const string gpuKey = @"HKCU\Software\Microsoft\DirectX\UserGpuPreferences";
