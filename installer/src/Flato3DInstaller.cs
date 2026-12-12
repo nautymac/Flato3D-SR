@@ -283,11 +283,11 @@ namespace Flato3D
             upscaleBox.Text = L.T("업스케일", "Upscale");
             upscaleBox.AutoSize = true;
             upscaleBox.Padding = new Padding(P(12), P(4), 0, 0);
-            var gameSize = Display.GameSize();
+            var gameSize = AppInfo.IntelArc ? Display.UpscaleSize() : Display.GameSize();
             string gameSizeText = gameSize.Width + "×" + gameSize.Height;
             tips.SetToolTip(upscaleBox, AppInfo.IntelArc
-                ? L.T("게임을 낮은 해상도로 그리고 화면에 맞게 확대합니다(모바일 GPU에서 두 눈을 기본 해상도로 그리면 느립니다).\n게임 옵션에서 해상도를 " + gameSizeText + "(전체 화면)로 두세요. Windows 디스플레이 배율이 100%면 듣지 않습니다.",
-                      "Renders the game small and enlarges it to the screen (two eyes at the native resolution are slow on a mobile GPU).\nSet the game to " + gameSizeText + " (fullscreen) in its options. No effect at 100% Windows display scale.")
+                ? L.T("게임을 낮은 해상도로 그리고 화면에 맞게 확대합니다(모바일 GPU에서 두 눈을 기본 해상도로 그리면 느립니다).\n게임 옵션에서 해상도를 " + gameSizeText + "(전체 화면)로 두세요. 게임에는 화면 비율이 같은 표준 해상도만 보입니다: " + Display.UpscaleSizesText() + ".\n해상도 배율 옵션이 있는 게임은 업스케일을 끄고 그 옵션을 쓰세요.",
+                      "Renders the game small and enlarges it to the screen (two eyes at the native resolution are slow on a mobile GPU).\nSet the game to " + gameSizeText + " (fullscreen) in its options. The game is offered only standard resolutions of the screen's shape: " + Display.UpscaleSizesText().Replace("×", "x") + ".\nFor games with a render scale option, turn upscale off and use that option.")
                 : L.T("게임이 기본 해상도(예: 4K)를 지원하지 않거나 글씨가 너무 작을 때 켭니다.\n게임은 1920×1080으로 두면, 화면에는 기본 해상도로 확대해 보여 줍니다.",
                       "For games that cannot use the native resolution (e.g. 4K) or whose text gets too small.\nSet the game to 1920x1080; it is shown enlarged at the native resolution."));
             row2.Controls.AddRange(new Control[] {

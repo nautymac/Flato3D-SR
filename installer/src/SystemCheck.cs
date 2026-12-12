@@ -56,10 +56,63 @@ namespace Flato3D
         }
     }
 
-    // The main display: its real size and Windows' display scale. A DPI-unaware game sees the size divided by the
-    // scale (2560x1600 at 200% -> 1280x800), which is what upscale mode makes it render at.
+    // The main display: its real size and Windows' display scale, and the resolution to give a game in Intel Arc
+    // upscale mode: a standard mode of the panel's shape at most 3/4 of its width (1920x1200 on 2560x1600). The
+    // wrapper offers the game only the modes of the panel's shape and enlarges its picture to the panel.
     static class Display
     {
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        struct DEVMODE
+        {
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+            public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+            public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+            public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+            public short dmLogPixels;
+            public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+            public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+        }
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern bool EnumDisplaySettingsW(string device, int mode, ref DEVMODE dm);
+
+        // The driver's modes of the panel's shape, smallest first (1280x800 ... 2560x1600 on the 3D One).
+        public static List<System.Drawing.Size> PanelShapeModes()
+        {
+            var list = new List<System.Drawing.Size>();
+            var dm = new DEVMODE();
+            dm.dmSize = (short)System.Runtime.InteropServices.Marshal.SizeOf(typeof(DEVMODE));
+            if (!EnumDisplaySettingsW(null, -2 /* ENUM_REGISTRY_SETTINGS */, ref dm)) return list;
+            int pw = dm.dmPelsWidth, ph = dm.dmPelsHeight;
+            for (int i = 0; EnumDisplaySettingsW(null, i, ref dm); i++)
+            {
+                var s = new System.Drawing.Size(dm.dmPelsWidth, dm.dmPelsHeight);
+                if ((long)s.Width * ph != (long)s.Height * pw || s.Width > pw || list.Contains(s)) continue;
+                list.Add(s);
+            }
+            list.Sort((a, b) => (a.Width * a.Height).CompareTo(b.Width * b.Height));
+            return list;
+        }
+
+        // The resolution to choose in the game with upscale on (Intel Arc mode).
+        public static System.Drawing.Size UpscaleSize()
+        {
+            var modes = PanelShapeModes();
+            if (modes.Count == 0) return GameSize();
+            var native = modes[modes.Count - 1];
+            var pick = modes[0];
+            foreach (var m in modes) if (m.Width * 4 <= native.Width * 3) pick = m;
+            return pick;
+        }
+
+        // "1280×800, 1440×900, ..." without the native size
+        public static string UpscaleSizesText()
+        {
+            var modes = PanelShapeModes();
+            if (modes.Count > 1) modes.RemoveAt(modes.Count - 1);
+            return string.Join(", ", modes.Select(m => m.Width + "×" + m.Height).ToArray());
+        }
+
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr wnd);
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern int ReleaseDC(IntPtr wnd, IntPtr dc);
         [System.Runtime.InteropServices.DllImport("gdi32.dll")] static extern int GetDeviceCaps(IntPtr dc, int index);
