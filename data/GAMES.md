@@ -62,7 +62,7 @@ The diagonal line that showed for a while had nothing to do with vsync. It came 
 
 - To do: measured on cutscenes only. Gameplay needs to be confirmed by the user.
 
-**Door Kickers: Action Squad**: The whole level is first drawn into a 1024×1024 cache (an area of about 416×234), so this cache is promoted to stereo. `cache_scale = 0.406` is used. The game toggles its fps statistics with F5; the wrapper's hotkeys are kept from reaching the game.
+**Door Kickers: Action Squad**: The whole level is first drawn into a 1024×1024 cache (an area of about 416×234), so this cache is promoted to stereo. `cache_scale = 0.406` is used. The game toggles its fps statistics with F5; the wrapper's hotkeys are kept from reaching the game. On Intel Arc (upscale) set the game to 1920×1200 exclusive fullscreen (`bBorderless="false"` in `options.xml`; borderless fullscreen draws at the desktop resolution). Checked on the 3D One 2026-12-12: fullscreen stereo, menu mouse and a mission (GPU 3D about 67%).
 
 - To do: the cache resolution makes the depth steps coarse. The plan is to have the cache drawn larger.
 - To do: now and then the game stops for about 100 seconds right after starting (frame 3). Seen in automated launches of both DK and Huntdown, mostly on the first launch after replacing the DLLs. Shader compilation is not the cause (43 ms even with the cache cleared). The cause is still unknown.
