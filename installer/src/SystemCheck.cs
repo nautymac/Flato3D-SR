@@ -56,6 +56,42 @@ namespace Flato3D
         }
     }
 
+    // The main display: its real size and Windows' display scale. A DPI-unaware game sees the size divided by the
+    // scale (2560x1600 at 200% -> 1280x800), which is what upscale mode makes it render at.
+    static class Display
+    {
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr wnd);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern int ReleaseDC(IntPtr wnd, IntPtr dc);
+        [System.Runtime.InteropServices.DllImport("gdi32.dll")] static extern int GetDeviceCaps(IntPtr dc, int index);
+
+        static int w, h, dpi;
+
+        static void Read()
+        {
+            if (dpi != 0) return;
+            IntPtr dc = GetDC(IntPtr.Zero);
+            try
+            {
+                w = GetDeviceCaps(dc, 118);   // DESKTOPHORZRES: real pixels whatever this process's DPI awareness
+                h = GetDeviceCaps(dc, 117);   // DESKTOPVERTRES
+                int logical = GetDeviceCaps(dc, 8);   // HORZRES: what this process is told
+                dpi = GetDeviceCaps(dc, 88);  // LOGPIXELSX (96 in a DPI-unaware process: then the ratio above gives the scale)
+                if (logical > 0 && logical < w) dpi = (int)Math.Round(96.0 * w / logical);
+            }
+            finally { ReleaseDC(IntPtr.Zero, dc); }
+            if (dpi <= 0) dpi = 96;
+        }
+
+        public static bool Scaled { get { Read(); return dpi > 96; } }
+
+        // The resolution a DPI-unaware game gets, i.e. the one to choose in the game with upscale on.
+        public static System.Drawing.Size GameSize()
+        {
+            Read();
+            return new System.Drawing.Size((int)Math.Round(w * 96.0 / dpi), (int)Math.Round(h * 96.0 / dpi));
+        }
+    }
+
     // Intel Arc mode or SR mode, decided once when the installer starts (the window is built for it).
     //   auto: the 3D One's AstraDepth3D app is installed, or there is an Intel GPU and no NVIDIA one -> Intel Arc;
     //         anything else -> SR. NVIDIA laptops have an Intel GPU too, so "an Intel GPU" alone does not decide it.

@@ -396,10 +396,26 @@ namespace Flato3D
             string basis = "PCGamingWiki 4K: " + uhd + (note.Length > 0 ? " — " + (note.Length > 80 ? note.Substring(0, 80) + "..." : note) : "");
             if (AppInfo.IntelArc)
             {
-                // the 3D One's panel is 2560x1600 (no 4K problem), and the upscale presenter (GL -> D3D11 interop)
-                // was built and tested on NVIDIA only: black frames on an Intel Arc (Shank, 2026-11-05)
-                r.Upscale = false;
-                r.UpscaleWhy = L.T("Intel Arc: 업스케일 안 씀 (패널 2560×1600, 업스케일 표시 경로는 NVIDIA용)", "Intel Arc: no upscale (2560x1600 panel; the upscale presenter is NVIDIA-only)");
+                // The 3D One is a handheld PC: two eyes at its 2560x1600 panel are too much for the mobile GPU, and
+                // on the small screen half of that per axis still looks sharp. So the game renders at the size
+                // Windows' display scale gives a DPI-unaware program (1280x800 at 200%) and Windows enlarges its
+                // window ([Display] upscale_window = 0: no GL -> D3D11 interop, which was only tested on NVIDIA).
+                // AstraDepth3D weaves the side-by-side screen as before.
+                var size = Display.GameSize();
+                string sz = size.Width + "×" + size.Height;
+                if (pu == "0") { r.Upscale = false; r.UpscaleWhy = profile; }
+                else if (exe != null && Pe.DpiAware(exe))
+                    r.UpscaleWhy = L.T("Intel Arc: exe가 고해상도 인식(DPI aware)이라 업스케일이 듣지 않음 — 게임 옵션에서 해상도를 직접 낮추세요",
+                                       "Intel Arc: the exe is DPI aware, upscale has no effect — lower the resolution in the game's options");
+                else if (!Display.Scaled)
+                    r.UpscaleWhy = L.T("Intel Arc: Windows 배율이 100%라 업스케일이 듣지 않음 — 디스플레이 배율을 200%로 바꾸면 게임이 절반 해상도로 그립니다",
+                                       "Intel Arc: Windows display scale is 100%, upscale has no effect — at 200% the game renders at half the resolution");
+                else
+                {
+                    r.Upscale = true;
+                    r.UpscaleWhy = L.T("Intel Arc: 모바일 GPU라 낮은 해상도로 그리고 화면에 맞게 확대 — 게임 해상도는 " + sz,
+                                       "Intel Arc: mobile GPU, render small and enlarge to the screen — set the game to " + sz);
+                }
             }
             else if (pu != null) { r.Upscale = pu == "1"; r.UpscaleWhy = profile; }
             else if (cu == "1" && exe != null && Pe.DpiAware(exe))

@@ -13,7 +13,9 @@ Flato3D-SR 설치기의 Intel Arc 모드 안내입니다. 3D One 노트북처럼
 3. [설치]를 누릅니다. 게임 폴더에 래퍼를 넣고, 게임 exe를 AstraDepth3D의 게임 목록(gamelist.json)에 "좌우 SBS 게임"으로
    등록합니다(Program Files라 관리자 권한 확인 창이 뜹니다). AstraDepth3D는 켜질 때만 목록을 읽으므로, 설치한 뒤
    [AstraDepth3D 재시작]을 한 번 누릅니다(설치기가 물어보기도 합니다).
-   게임이 기본 해상도(예: 2560×1600)를 못 쓰거나 글씨가 너무 작으면 [업스케일]을 켜고, 게임은 1920×1080으로 둡니다.
+   [업스케일]은 기본으로 켜집니다: 두 눈을 2560×1600으로 그리면 모바일 GPU에 무거우므로, 게임은 낮은 해상도로 그리고
+   화면에는 확대해 보여 줍니다. 게임 옵션에서 해상도를 설치기가 알려 주는 값(Windows 배율 200%면 1280×800, 전체 화면)으로
+   두세요. Windows 디스플레이 배율이 100%이거나 게임 exe가 고해상도 인식(DPI aware)이면 듣지 않습니다.
 4. 게임을 전체 화면으로 실행하고 AstraDepth3D의 3D 단축키로 3D를 켭니다. 화면이 좌우로 나뉘어 보이면 AstraDepth3D가
    아직 이 게임을 모르는 것입니다(재시작 안 함, 또는 등록 실패: 설치기의 게임 정보에 표시됨).
    Ctrl+F3/F4 분리값, Ctrl+F5/F6 화면 위치, Ctrl+F7 저장, Ctrl+T Flato3D 3D 켜기/끄기(끄면 평면 그림이 되므로 그때는
@@ -48,8 +50,9 @@ the lenticular panel. If the mode is detected wrongly, choose Intel Arc (3D One)
 3. Press [Install]. It puts the wrapper into the game folder and registers the game exe in AstraDepth3D's game list
    (gamelist.json) as a side-by-side game (Windows asks for permission: Program Files). AstraDepth3D reads the list
    only when it starts: press [Restart AstraDepth3D] once after installing (the installer offers it as well).
-   If the game cannot use the native resolution (e.g. 2560x1600) or its text is too small, tick [Upscale] and set
-   the game to 1920x1080.
+   [Upscale] is on by default: two eyes at 2560x1600 are heavy for a mobile GPU, so the game renders at a lower
+   resolution and is shown enlarged. Set the game to the resolution the installer names (1280x800 at 200% Windows
+   display scale, fullscreen) in its options. It has no effect at 100% display scale or when the game's exe is DPI aware.
 4. Run the game full screen and turn 3D on with AstraDepth3D's hotkey. If the screen stays split in two halves,
    AstraDepth3D does not know this game yet (not restarted, or the registration failed: the installer's game info
    says so).

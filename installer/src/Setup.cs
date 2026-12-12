@@ -259,7 +259,16 @@ namespace Flato3D
             if (Json.Obj(g.Profile, "ini") != null) man["profile_ini"] = Json.Obj(g.Profile, "ini");
             text = IniSet(text, "Stereo", "output", o.Output);
             text = IniSet(text, "Display", "upscale", o.Upscale ? "1" : "0");
+            // Intel Arc mode (side by side, woven by AstraDepth3D): Windows enlarges the game's own window; the
+            // wrapper's native-resolution window (GL -> D3D11 interop, made for SR weaving) is not used
+            if (AppInfo.IntelArc) text = IniSet(text, "Display", "upscale_window", "0");
             File.WriteAllText(ini, text, new UTF8Encoding(true));
+            if (AppInfo.IntelArc && o.Upscale)
+            {
+                var gs = Display.GameSize();
+                log.AppendLine(L.T("업스케일: 게임 옵션에서 해상도를 " + gs.Width + "×" + gs.Height + "(전체 화면)로 두세요. 그 크기로 그리고 화면에는 확대해 보여 줍니다.",
+                                   "Upscale: set the game to " + gs.Width + "x" + gs.Height + " (fullscreen) in its options. It renders at that size and is shown enlarged."));
+            }
             log.AppendLine((keep ? L.T("OGL3D.ini 유지 (출력, 업스케일만 변경): ", "kept OGL3D.ini (output, upscale changed): ") : L.T("OGL3D.ini 작성: ", "wrote OGL3D.ini: ")) +
                            "output = " + o.Output + ", upscale = " + (o.Upscale ? "1" : "0"));
 

@@ -283,8 +283,13 @@ namespace Flato3D
             upscaleBox.Text = L.T("업스케일", "Upscale");
             upscaleBox.AutoSize = true;
             upscaleBox.Padding = new Padding(P(12), P(4), 0, 0);
-            tips.SetToolTip(upscaleBox, L.T("게임이 기본 해상도(예: 4K)를 지원하지 않거나 글씨가 너무 작을 때 켭니다.\n게임은 1920×1080으로 두면, 화면에는 기본 해상도로 확대해 보여 줍니다.",
-                                            "For games that cannot use the native resolution (e.g. 4K) or whose text gets too small.\nSet the game to 1920x1080; it is shown enlarged at the native resolution."));
+            var gameSize = Display.GameSize();
+            string gameSizeText = gameSize.Width + "×" + gameSize.Height;
+            tips.SetToolTip(upscaleBox, AppInfo.IntelArc
+                ? L.T("게임을 낮은 해상도로 그리고 화면에 맞게 확대합니다(모바일 GPU에서 두 눈을 기본 해상도로 그리면 느립니다).\n게임 옵션에서 해상도를 " + gameSizeText + "(전체 화면)로 두세요. Windows 디스플레이 배율이 100%면 듣지 않습니다.",
+                      "Renders the game small and enlarges it to the screen (two eyes at the native resolution are slow on a mobile GPU).\nSet the game to " + gameSizeText + " (fullscreen) in its options. No effect at 100% Windows display scale.")
+                : L.T("게임이 기본 해상도(예: 4K)를 지원하지 않거나 글씨가 너무 작을 때 켭니다.\n게임은 1920×1080으로 두면, 화면에는 기본 해상도로 확대해 보여 줍니다.",
+                      "For games that cannot use the native resolution (e.g. 4K) or whose text gets too small.\nSet the game to 1920x1080; it is shown enlarged at the native resolution."));
             row2.Controls.AddRange(new Control[] {
                 new Label { Text = L.T("경로:", "Route:"), AutoSize = true, Padding = new Padding(0, P(6), 0, 0) }, routeBox,
                 new Label { Text = L.T("출력:", "Output:"), AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, outputBox,
@@ -473,7 +478,9 @@ namespace Flato3D
                 L.T("  주황색 버튼이 지금 할 일입니다: 설치 안 된 게임은 [설치], 설치된 게임은 [실행].",
                     "  The coral button is the next step: [Install] for a game not set up yet, [Run] for an installed one."),
                 L.T("  다른 도구(geo-11, dgVoodoo, ReShade)의 DLL은 설치할 때 Flato3D_backup 폴더로 옮기고, 제거하면 되돌립니다.", "  Other tools' DLLs (geo-11, dgVoodoo, ReShade) go to Flato3D_backup on install and come back on uninstall."),
-                L.T("  업스케일: 게임이 기본 해상도(예: 4K)를 못 쓰거나 글씨가 너무 작으면 켜고, 게임은 1920×1080으로 둡니다.", "  Upscale: for games that cannot use the native resolution (e.g. 4K) or whose text is too small; set the game to 1920x1080."),
+                AppInfo.IntelArc
+                    ? L.T("  업스케일(기본 켬): 두 눈을 기본 해상도로 그리면 모바일 GPU에 무거우므로, 게임은 Windows 배율로 나눈 해상도(200%면 1280×800)로 둡니다.", "  Upscale (on by default): two eyes at the native resolution are heavy for a mobile GPU, so set the game to the resolution divided by the Windows scale (1280x800 at 200%).")
+                    : L.T("  업스케일: 게임이 기본 해상도(예: 4K)를 못 쓰거나 글씨가 너무 작으면 켜고, 게임은 1920×1080으로 둡니다.", "  Upscale: for games that cannot use the native resolution (e.g. 4K) or whose text is too small; set the game to 1920x1080."),
                 L.T("    게임은 그 해상도로 그리고, 화면에는 기본 해상도로 확대해 보여 줍니다. 해상도 변경은 막아 화면은 기본 해상도를 유지합니다.", "    The game renders at that size and is shown enlarged at the native resolution; display mode changes are blocked."),
                 L.T("  상태 보고: 결과(잘 됨 / 일부 문제 / 안 됨)를 고르고 메모와 스크린샷(파일 추가, Ctrl+V)을 넣습니다. 로그, 설정, 마지막 Ctrl+F12 덤프가 함께 한 폴더에 모이고, 결과는 게임 목록에 표시됩니다. GitHub에도 올리면 공개 상태 목록(STATUS.md)이 따라 바뀝니다.",
                     "  Report status: choose the result (works / some problems / does not work), add a note and screenshots (files, Ctrl+V); logs, settings and the last Ctrl+F12 dump go into one folder, the result shows in the game list; posted on GitHub, it updates the public status list (STATUS.md)."),
