@@ -210,6 +210,9 @@ namespace Flato3D
             bool keep = File.Exists(ini) && (added.Any(a => string.Equals((string)a, "OGL3D.ini", StringComparison.OrdinalIgnoreCase)) ||
                                              Regex.IsMatch(File.ReadAllText(ini, Encoding.UTF8), @"^\[Flat\]", RegexOptions.Multiline));
             string text = keep ? File.ReadAllText(ini, Encoding.UTF8) : File.ReadAllText(Payload.IniTemplate(), Encoding.UTF8);
+            // Resolve saved values against the previous profile before writing new profile markers to the INI.
+            var before = Json.Obj(man, "profile_ini");
+            text = ApplyPixels(text, o, keep, Json.Obj(Json.Obj(g.Profile, "ini"), "Flat"), Json.Obj(before, "Flat"));
             if (keep && !added.Any(a => string.Equals((string)a, "OGL3D.ini", StringComparison.OrdinalIgnoreCase))) added.Add("OGL3D.ini");
             if (!keep)
             {
@@ -229,7 +232,8 @@ namespace Flato3D
                 }
                 foreach (var sec in Json.Obj(g.Profile, "ini") ?? new Dictionary<string, object>())
                     foreach (var kv in (Dictionary<string, object>)sec.Value)
-                        text = IniSet(text, sec.Key, kv.Key, Convert.ToString(kv.Value, CultureInfo.InvariantCulture));
+                        if (!PixelOption(sec.Key, kv.Key))
+                            text = IniSet(text, sec.Key, kv.Key, Convert.ToString(kv.Value, CultureInfo.InvariantCulture));
                 if (File.Exists(ini) && !backups.Contains("OGL3D.ini"))
                 {
                     Directory.CreateDirectory(bdir);
@@ -243,7 +247,6 @@ namespace Flato3D
                 // a kept OGL3D.ini still gets what the profile changed since it was installed (a game moved to
                 // another depth method); values the user tunes in game and saves with Ctrl+F7 stay, unless the
                 // profile itself changed them. No record of the profile (installed before 0.2.2): those stay.
-                var before = Json.Obj(man, "profile_ini");
                 foreach (var sec in Json.Obj(g.Profile, "ini") ?? new Dictionary<string, object>())
                     foreach (var kv in (Dictionary<string, object>)sec.Value)
                     {
@@ -251,12 +254,8 @@ namespace Flato3D
                         bool tuned = k == "Stereo.separation" || k == "Stereo.convergence" || k == "Flat.depth_screen";
                         var oldSec = Json.Obj(before, sec.Key);
                         object old = oldSec != null && oldSec.ContainsKey(kv.Key) ? oldSec[kv.Key] : null;
-                        if (k == "Stereo.output") continue;   // follows the choice below
-                        if (k == "Flat.cache_ss" || k == "Flat.pixel_filter")
-                        {
-                            if (IniGet(text, sec.Key, kv.Key) != null) continue;
-                        }
-                        else if (before == null ? tuned : old != null && Convert.ToString(old, CultureInfo.InvariantCulture) == v) continue;
+                        if (k == "Stereo.output" || PixelOption(sec.Key, kv.Key)) continue;   // resolved below
+                        if (before == null ? tuned : old != null && Convert.ToString(old, CultureInfo.InvariantCulture) == v) continue;
                         text = IniSet(text, sec.Key, kv.Key, v);
                         log.AppendLine(L.T("프로필 변경 반영: ", "profile change applied: ") + "[" + sec.Key + "] " + kv.Key + " = " + v);
                     }
@@ -485,7 +484,7 @@ namespace Flato3D
             File.WriteAllText(Path.Combine(dir, ManifestName), Json.Dump(man), new UTF8Encoding(false));
         }
 
-        static Dictionary<string, object> LoadManifest(string dir)
+        internal static Dictionary<string, object> LoadManifest(string dir)
         {
             string f = Path.Combine(dir, ManifestName);
             return File.Exists(f) ? Json.Load(f) as Dictionary<string, object> : null;
@@ -517,14 +516,26 @@ namespace Flato3D
             return Json.Str(g.Candidate, "depth_rule") == "feet_y" ? "feet" : "order";
         }
 
+        static bool PixelOption(string section, string key)
+        {
+            return section == "Flat" && (key == "cache_ss" || key == "pixel_filter");
+        }
+
+        // Same priority in the UI and CLI: profile defaults, saved game settings, then explicit edits.
+        internal static string ApplyPixels(string text, Options o, bool keep, Dictionary<string, object> flat, Dictionary<string, object> previousFlat)
+        {
+            var pixels = new PixelSettings(flat);
+            if (!pixels.Enabled) return text;
+            if (keep) pixels.ReadInstalled(text, previousFlat);
+            if (pixels.CanScale)
+                text = IniSet(text, "Flat", "cache_ss", (o.CacheSS ?? pixels.Scale).ToString(CultureInfo.InvariantCulture));
+            return IniSet(text, "Flat", "pixel_filter", (o.PixelFilter ?? pixels.Filter).ToString(CultureInfo.InvariantCulture));
+        }
+
         internal static string ApplyOptions(string text, Options o, bool keep)
         {
             if (!keep || o.SeparationChanged)
                 text = IniSet(text, "Stereo", "separation", o.Separation.ToString("0.##", CultureInfo.InvariantCulture));
-            if (o.CacheSS.HasValue)
-                text = IniSet(text, "Flat", "cache_ss", o.CacheSS.Value.ToString(CultureInfo.InvariantCulture));
-            if (o.PixelFilter.HasValue)
-                text = IniSet(text, "Flat", "pixel_filter", o.PixelFilter.Value.ToString(CultureInfo.InvariantCulture));
             text = IniSet(text, "Stereo", "output", o.Output);
             return IniSet(text, "Display", "upscale", o.Upscale ? "1" : "0");
         }

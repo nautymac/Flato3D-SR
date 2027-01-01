@@ -6,6 +6,8 @@ The whole working procedure is in [docs/WORKFLOW.md](../../docs/WORKFLOW.md).
 
 These tools are used when working on a new game, or when checking for regressions after a change. The Python scripts need Pillow and numpy.
 
+`python -B tools/analysis/pixel_smoke.py test-backups/smoke --arch x64 --scale 3` tests the built wrapper with a hidden OpenGL window on Windows. Run with x86 and x64, each at scales 1, 2 and 3 for 720p, 1440p and 4K. Checks include eye isolation, straight strokes, smoothing strength and same-frame raw captures. This test uses a synthetic pattern and requires MSVC.
+
 ## Steps for analysing a new game
 
 1. In `OGL3D.ini` in the game folder, set `output = sbs`. Also turn on `[Debug] trace_steps = 1`.

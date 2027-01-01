@@ -21,8 +21,8 @@ namespace Flato3D
     // package after it. Every GitHub release gets a new version (raise both before packaging it).
     static class AppInfo
     {
-        public const string Version = "0.3.7-dkas.1";
-        public const string Date = "2027-01-01";
+        public const string Version = "0.3.7-pixel.2";
+        public const string Date = "2027-01-02";
         // One package for both kinds of PC; the folder and zip are named after it.
         public const string Package = "Flato3D-SR";
         // The mode is chosen when the installer starts (Mode in SystemCheck.cs): Intel Arc mode (the 3D One: side by
@@ -328,22 +328,60 @@ namespace Flato3D
         }
     }
 
+    // Pixel smoothing also works when layers get their depth from the game's own z values.
+    // Rendering extra pixels requires a known scene target or a promoted layer cache.
+    class PixelSettings
+    {
+        readonly bool pixelArt;
+        public readonly bool Enabled, CanScale;
+        public int Scale = 1, Filter;
+
+        public PixelSettings(Dictionary<string, object> flat)
+        {
+            pixelArt = Json.Str(flat, "pixel_art") == "1";
+            double ratio;
+            int w, h;
+            bool cache = Json.Str(flat, "cache_ss") != null &&
+                double.TryParse(Json.Str(flat, "cache_scale"), System.Globalization.NumberStyles.Float,
+                                System.Globalization.CultureInfo.InvariantCulture, out ratio) && ratio > 0 && ratio <= 1;
+            bool scene = pixelArt && int.TryParse(Json.Str(flat, "scene_width"), out w) && w >= 128 && w <= 1280 &&
+                         int.TryParse(Json.Str(flat, "scene_height"), out h) && h >= 96 && h <= 720;
+            Enabled = pixelArt || cache; // packed caches use the legacy shader when pixel_art is 0
+            CanScale = Enabled && (cache || scene) && Json.Str(flat, "enable") != "0" && Json.Str(flat, "rule") != "feet";
+            if (Enabled) Filter = 2;
+            Read(Json.Str(flat, "cache_ss"), Json.Str(flat, "pixel_filter"));
+        }
+
+        void Read(string scale, string filter)
+        {
+            int n;
+            if (CanScale && int.TryParse(scale, out n) && (n == 1 || n == 2 || n == 4)) Scale = n;
+            if (Enabled && int.TryParse(filter, out n) && n >= 0 && n <= 3) Filter = n;
+        }
+
+        public void ReadInstalled(string text, Dictionary<string, object> previousFlat)
+        {
+            if (!Enabled) return;
+            string scale = Setup.IniGet(text, "Flat", "cache_ss"), filter = Setup.IniGet(text, "Flat", "pixel_filter");
+            // Before pixel_art support the template supplied 1/0 even where the controls had no effect.
+            // Ignore just those defaults on first adoption. An intentional Original/Off must survive later installs.
+            if (pixelArt && Json.Str(previousFlat, "pixel_art") == null && Setup.IniGet(text, "Flat", "pixel_art") != "1")
+            {
+                if (scale == "1" && Json.Str(previousFlat, "cache_ss") == null) scale = null;
+                if (filter == "0" && Json.Str(previousFlat, "pixel_filter") == null) filter = null;
+            }
+            Read(scale, filter);
+        }
+    }
+
     // What the installer pre-selects for a game, with the reason shown for each choice.
     class Recommendation
     {
         public string Output = "auto", Rule = "order";
-        public bool Upscale, Flat = true;
+        public bool Upscale, Flat = true, Ortho;
         public double Separation = 25;
-        public int CacheSS = 1, PixelFilter;
+        public PixelSettings Pixels;
         public string OutputWhy = "", UpscaleWhy = "", RuleWhy = "";
-
-        // An older install can lack either key. In that case keep the profile's suggestion.
-        public void ReadLayerSettings(string scale, string filter)
-        {
-            int n;
-            if (int.TryParse(scale, out n) && (n == 1 || n == 2 || n == 4)) CacheSS = n;
-            if (int.TryParse(filter, out n) && n >= 0 && n <= 3) PixelFilter = n;
-        }
     }
 
     static class Recommend
@@ -367,13 +405,15 @@ namespace Flato3D
 
             string sep = Json.Str(stereo, "separation");
             if (sep != null) r.Separation = double.Parse(sep, System.Globalization.CultureInfo.InvariantCulture);
-            r.ReadLayerSettings(Json.Str(flat, "cache_ss"), Json.Str(flat, "pixel_filter"));
+            r.Pixels = new PixelSettings(flat);
 
             // depth: adventure games stand sprites on their feet, the rest go by drawing order (games with real
             // depth are not done here: Geo Gaming Hub)
             if (Json.Str(flat, "enable") == "0" || (flat == null && Json.Str(g.Candidate, "kind") == "1"))
             {
                 r.Flat = false;
+                string od = Json.Str(stereo, "ortho_depth");
+                r.Ortho = od != null && od != "0";
                 r.RuleWhy = flat != null ? profile : L.T("일반 입체 게임 → Geo Gaming Hub", "ordinary stereo game → Geo Gaming Hub");
             }
             else if (flat == null && Library.IsUnity(exe))

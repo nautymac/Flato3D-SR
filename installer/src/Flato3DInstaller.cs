@@ -104,8 +104,10 @@ namespace Flato3D
                     string shim = Setup.ShimFor(Path.GetDirectoryName(exePath), Pe.Imports(exePath));
                     log.AppendLine("loader start: " + (shim == null ? "a version.dll import" : shim == "" ? "none (no version.dll import, no shim fits)" : "shim " + shim));
                     var rec = Recommend.For(game, exePath);
-                    log.AppendLine("auto: depth " + (rec.Flat ? rec.Rule : "plain stereo") + " (" + rec.RuleWhy + ") | output " + rec.Output + " (" + rec.OutputWhy +
+                    log.AppendLine("auto: depth " + (rec.Flat ? rec.Rule : rec.Ortho ? "ortho" : "plain stereo") + " (" + rec.RuleWhy + ") | output " + rec.Output + " (" + rec.OutputWhy +
                                    ") | upscale " + (rec.Upscale ? 1 : 0) + " (" + rec.UpscaleWhy + ") | separation " + rec.Separation.ToString(CultureInfo.InvariantCulture));
+                    if (rec.Pixels.Enabled)
+                        log.AppendLine("pixel art: pixel_filter=" + rec.Pixels.Filter + (rec.Pixels.CanScale ? " cache_ss=" + rec.Pixels.Scale : ""));
                 }
                 else if (a[0] == "--install")
                 {
@@ -152,6 +154,7 @@ namespace Flato3D
         readonly Label info = new Label();
         readonly ComboBox routeBox = new ComboBox(), outputBox = new ComboBox(), modeBox = new ComboBox();
         readonly ComboBox cacheBox = new ComboBox(), filterBox = new ComboBox();
+        readonly Label pixelHint = new Label();
         static readonly int[] CacheScales = { 1, 2, 4 };
         Recommendation initialSettings;
         readonly NumericUpDown sepBox = new NumericUpDown();
@@ -297,19 +300,19 @@ namespace Flato3D
             var layers = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
             cacheBox.DropDownStyle = filterBox.DropDownStyle = ComboBoxStyle.DropDownList;
             cacheBox.Width = filterBox.Width = P(108);
-            cacheBox.AccessibleName = L.T("레이어 해상도", "Layer resolution");
+            cacheBox.AccessibleName = L.T("내부 해상도", "Internal resolution");
             filterBox.AccessibleName = L.T("도트 보정", "Pixel smoothing");
             cacheBox.Items.AddRange(new object[] { L.T("원본", "Original"), "2×", "4×" });
             filterBox.Items.AddRange(new object[] { L.T("끄기", "Off"), L.T("약하게", "Low"), L.T("보통", "Medium"), L.T("강하게", "High") });
-            tips.SetToolTip(cacheBox, L.T("저해상도 레이어를 더 크게 그려 깊이 차이를 세밀하게 표현합니다. 배율이 높을수록 GPU 메모리를 더 씁니다.",
-                                          "Render low-resolution layers at a larger size for finer depth steps. Higher settings use more GPU memory."));
-            tips.SetToolTip(filterBox, L.T("입체 화면을 합치기 전에 양쪽 눈의 레이어에서 도트 경계를 부드럽게 합니다.",
-                                           "Smooth pixel edges in each eye's layers before stereo output."));
+            tips.SetToolTip(cacheBox, L.T("지원하는 게임에서 저해상도 장면을 더 크게 그려 깊이 차이를 세밀하게 표현합니다. 배율이 높을수록 GPU 메모리를 더 씁니다.",
+                                          "Render supported scenes at a larger size for finer depth steps. Higher settings use more GPU memory."));
+            tips.SetToolTip(filterBox, L.T("입체 화면을 합치기 전에 양쪽 눈의 도트 경계를 부드럽게 합니다. 픽셀 아트 게임의 기본값은 보통입니다.",
+                                           "Smooth pixel edges for each eye before stereo output. Pixel art profiles default to Medium."));
+            pixelHint.AutoSize = true;
+            pixelHint.Padding = new Padding(P(12), P(6), 0, 0);
             layers.Controls.AddRange(new Control[] {
                 new Label { Text = cacheBox.AccessibleName, AutoSize = true, Padding = new Padding(0, P(6), 0, 0) }, cacheBox,
-                new Label { Text = filterBox.AccessibleName, AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, filterBox,
-                new Label { Text = L.T("저해상도 2D 레이어용입니다. 변경 후 [설치]를 누르세요.", "For low-resolution 2D layers. Click Install to apply."),
-                            AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) } });
+                new Label { Text = filterBox.AccessibleName, AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, filterBox, pixelHint });
 
             var row3 = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
             installBtn.Text = L.T("설치", "Install");
@@ -497,6 +500,10 @@ namespace Flato3D
                 L.T("  다른 도구(geo-11, dgVoodoo, ReShade)의 DLL은 설치할 때 Flato3D_backup 폴더로 옮기고, 제거하면 되돌립니다.", "  Other tools' DLLs (geo-11, dgVoodoo, ReShade) go to Flato3D_backup on install and come back on uninstall."),
                 L.T("  업스케일: 게임이 기본 해상도(예: 4K)를 못 쓰거나 글씨가 너무 작으면 켜고, 게임은 1920×1080으로 둡니다.", "  Upscale: for games that cannot use the native resolution (e.g. 4K) or whose text is too small; set the game to 1920x1080."),
                 L.T("    게임은 그 해상도로 그리고, 화면에는 기본 해상도로 확대해 보여 줍니다. 해상도 변경은 막아 화면은 기본 해상도를 유지합니다.", "    The game renders at that size and is shown enlarged at the native resolution; display mode changes are blocked."),
+                L.T("  픽셀 아트 게임은 [도트 보정]으로 계단 모양의 경계를 부드럽게 합니다. 보정 강도를 바꾼 뒤 [설치]를 누르세요.",
+                    "  In pixel art games, use Pixel smoothing to soften jagged edges. Click Install to apply the new strength."),
+                L.T("  [내부 해상도]가 활성화된 게임은 장면을 2× 또는 4×로 그려 깊이를 더 세밀하게 표현합니다. 프레임이 느려지면 배율을 낮추세요.",
+                    "  When Internal resolution is available, choose 2× or 4× for finer depth steps. Lower it if the frame rate drops."),
                 L.T("  상태 보고: 결과(잘 됨 / 일부 문제 / 안 됨)를 고르고 메모와 스크린샷(파일 추가, Ctrl+V)을 넣습니다. 로그, 설정, 마지막 Ctrl+F12 덤프가 함께 한 폴더에 모이고, 결과는 게임 목록에 표시됩니다. GitHub에도 올리면 공개 상태 목록(STATUS.md)이 따라 바뀝니다.",
                     "  Report status: choose the result (works / some problems / does not work), add a note and screenshots (files, Ctrl+V); logs, settings and the last Ctrl+F12 dump go into one folder, the result shows in the game list; posted on GitHub, it updates the public status list (STATUS.md)."),
                 "",
@@ -580,7 +587,12 @@ namespace Flato3D
         void EnableActions(bool on)
         {
             foreach (Control c in new Control[] { installBtn, removeBtn, runBtn, folderBtn, logBtn, reportBtn, defenderBtn, routeBox, outputBox, sepBox, upscaleBox }) c.Enabled = on;
-            cacheBox.Enabled = filterBox.Enabled = on && initialSettings.Flat;
+            cacheBox.Enabled = on && initialSettings.Pixels.CanScale;
+            filterBox.Enabled = on && initialSettings.Pixels.Enabled;
+            pixelHint.Text = !on ? "" : cacheBox.Enabled
+                ? L.T("도트 보정과 내부 해상도를 바꾼 뒤 [설치]를 누르세요.", "Click Install to apply resolution and smoothing.")
+                : filterBox.Enabled ? L.T("도트 보정만 지원합니다. 변경 후 [설치]를 누르세요.", "Smoothing only. Click Install to apply.")
+                : L.T("픽셀 아트 프로필이 있는 게임에서 사용할 수 있습니다.", "Available for games with a pixel art profile.");
         }
 
         void ShowGame(Game g, string exe)
@@ -594,8 +606,8 @@ namespace Flato3D
             var rec = Recommend.For(g, currentExe);
             ApplyInstalled(rec, currentExe);
             initialSettings = rec;
-            cacheBox.SelectedIndex = Array.IndexOf(CacheScales, rec.CacheSS);
-            filterBox.SelectedIndex = rec.PixelFilter;
+            cacheBox.SelectedIndex = Array.IndexOf(CacheScales, rec.Pixels.Scale);
+            filterBox.SelectedIndex = rec.Pixels.Filter;
             sepBox.Value = (decimal)Math.Max(1, Math.Min(200, rec.Separation));
             int oi = Array.IndexOf(Outputs, rec.Output);
             outputBox.SelectedIndex = oi < 0 ? 0 : oi;
@@ -657,6 +669,7 @@ namespace Flato3D
 
         static string RuleLabel(Recommendation rec)
         {
+            if (rec.Ortho) return L.T("게임의 z 층", "the game's z layers");
             if (!rec.Flat) return L.T("일반 입체 게임 (Geo Gaming Hub)", "ordinary stereo game (Geo Gaming Hub)");
             return rec.Rule == "feet" ? L.T("발 위치 (어드벤처)", "feet (adventure)") : L.T("그리는 순서", "drawing order");
         }
@@ -676,7 +689,8 @@ namespace Flato3D
             if (Array.IndexOf(Outputs, o) >= 0) { rec.Output = o; rec.OutputWhy = installed; }
             string u = Setup.IniGet(text, "Display", "upscale");
             if (u != null) { rec.Upscale = u == "1"; rec.UpscaleWhy = installed; }
-            rec.ReadLayerSettings(Setup.IniGet(text, "Flat", "cache_ss"), Setup.IniGet(text, "Flat", "pixel_filter"));
+            if (rec.Pixels.Enabled)
+                rec.Pixels.ReadInstalled(text, Json.Obj(Json.Obj(Setup.LoadManifest(dir), "profile_ini"), "Flat"));
         }
 
         void BrowseExe()
@@ -727,9 +741,9 @@ namespace Flato3D
             var o = new Options { Output = Outputs[Math.Max(0, outputBox.SelectedIndex)], Separation = (double)sepBox.Value, Upscale = upscaleBox.Checked };
             // Pass only edits. An unchanged control must not overwrite settings saved by a game since selection.
             o.SeparationChanged = o.Separation != Math.Max(1, Math.Min(200, initialSettings.Separation));
-            if (cacheBox.Enabled && CacheScales[cacheBox.SelectedIndex] != initialSettings.CacheSS)
+            if (cacheBox.Enabled && CacheScales[cacheBox.SelectedIndex] != initialSettings.Pixels.Scale)
                 o.CacheSS = CacheScales[cacheBox.SelectedIndex];
-            if (filterBox.Enabled && filterBox.SelectedIndex != initialSettings.PixelFilter)
+            if (filterBox.Enabled && filterBox.SelectedIndex != initialSettings.Pixels.Filter)
                 o.PixelFilter = filterBox.SelectedIndex;
             string route = Routes[Math.Max(0, routeBox.SelectedIndex)];
             if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(currentExe)).Length > 0)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-29",
+  "updated": "2027-01-02",
   "about": "Games Flato3D has been made to work with: what to install, the OGL3D.ini values that differ from the template, and the state of each. The installer will apply these as profiles. Candidates not yet worked on are in game_candidates.json. 'test' holds the steps for tools\\analysis\\gametest.ps1.",
   "games": [
     {
@@ -31,7 +31,9 @@
           "plane_size": 1.8,
           "plane_height": 1.8,
           "sprite_min": -0.25,
-          "screen_batch": 1
+          "screen_batch": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2
         }
       },
       "status": "verified",
@@ -82,7 +84,10 @@
           "sprite_min": 0,
           "screen_batch": 1,
           "group": "draw",
-          "order_curve": 0.5
+          "order_curve": 0.5,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         },
         "Display": {
           "swap_interval": 1
@@ -266,7 +271,10 @@
           "depth_screen": 0.3,
           "screen_batch": 1,
           "group": "texture",
-          "order_curve": 1
+          "order_curve": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         },
         "Display": {
           "upscale": 0,
@@ -319,7 +327,10 @@
         "Flat": {
           "enable": 1,
           "rule": "order",
-          "depth_screen": 0.3
+          "depth_screen": 0.3,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         }
       },
       "status": "verified",
@@ -361,7 +372,10 @@
         "Flat": {
           "enable": 1,
           "rule": "order",
-          "depth_screen": 0.3
+          "depth_screen": 0.3,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         }
       },
       "status": "verified",
@@ -672,7 +686,10 @@
           "depth_screen": 0.3,
           "screen_batch": 0,
           "group": "draw",
-          "order_curve": 0.5
+          "order_curve": 0.5,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         },
         "Display": {
           "swap_interval": 1
@@ -728,7 +745,10 @@
           "depth_screen": 0.3,
           "screen_batch": 0,
           "group": "draw",
-          "order_curve": 0.5
+          "order_curve": 0.5,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "snap_pixels": 1
         },
         "Display": {
           "swap_interval": 1
@@ -780,13 +800,23 @@
           "ortho_convergence": 0.978
         },
         "Flat": {
-          "enable": 0
+          "enable": 0,
+          "pixel_art": 1,
+          "pixel_filter": 2
+        },
+        "Targets": {
+          "aspect_tolerance": 0.105
+        },
+        "ShaderOverride": {
+          "66135c3e": "mono",
+          "07ae57f4": "mono"
         }
       },
       "status": "working",
       "notes": [
         "Lines (11-04, user report): with the installer's Unity defaults (order, one layer per draw) thin diagonal lines ran through sprites, e.g. the title logo. The order rule spreads depth inside a draw by primitive pairs (quads); Unity's tight sprite meshes are many triangles of any shape, so neighbouring triangles got different shifts and cracks opened along their edges. snap_pixels = 1 (no spread) removed them.",
-        "Depth order (11-04): the order rule also put the jungle background in front of the ground (palms -4, ground +12..+18 at 960 px per eye). Broforce draws the background after the ground and hides it with a depth test, so drawing order says nothing about depth. The layers are in clip z, but Unity on D3D11 uses reversed Z (near = 1, far = 0): ortho_depth must be negative. ortho_depth -5, ortho_convergence 0.978, [Flat] enable 0, separation 25, measured at 3840 px per eye in the first jungle level: far background +88, background +48..+64, truck +24, ground +8..+16, the bro +8, P1 marker -8, HUD -16. No cracks (the shift is per vertex from z, one value per sprite). The pause menu stays flat at the screen."
+        "Depth order (11-04): the order rule also put the jungle background in front of the ground (palms -4, ground +12..+18 at 960 px per eye). Broforce draws the background after the ground and hides it with a depth test, so drawing order says nothing about depth. The layers are in clip z, but Unity on D3D11 uses reversed Z (near = 1, far = 0): ortho_depth must be negative. ortho_depth -5, ortho_convergence 0.978, [Flat] enable 0, separation 25, measured at 3840 px per eye in the first jungle level: far background +88, background +48..+64, truck +24, ground +8..+16, the bro +8, P1 marker -8, HUD -16. No cracks (the shift is per vertex from z, one value per sprite). The pause menu stays flat at the screen.",
+        "2027-01-02, 3840x2160 output with a 1280x800 scene. A 0.105 aspect tolerance keeps the 16:10 scene stereo. Keep zero extra shift on the two full-screen copies (66135c3e and 07ae57f4). Each copy still reads its respective eye. Only the title was checked in this configuration."
       ],
       "known_issues": [
         "The 3D world map (perspective camera) was not measured; it uses auto convergence, which runs to its limit inside levels where every vertex has w = 1.",
@@ -929,7 +959,12 @@
           "rule": "order",
           "depth_screen": 0.3,
           "order_curve": 0.4,
-          "snap_pixels": 1
+          "snap_pixels": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "scene_width": 480,
+          "scene_height": 270,
+          "cache_ss": 2
         },
         "Display": {
           "upscale": 1
@@ -984,7 +1019,12 @@
           "enable": 1,
           "rule": "order",
           "depth_screen": 0.3,
-          "snap_pixels": 1
+          "snap_pixels": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2,
+          "scene_width": 432,
+          "scene_height": 240,
+          "cache_ss": 2
         },
         "Display": {
           "upscale": 1
@@ -1101,7 +1141,9 @@
           "group": "draw",
           "order_curve": 1,
           "order_weight": 0.02,
-          "snap_pixels": 1
+          "snap_pixels": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2
         },
         "Display": {
           "swap_interval": 1
@@ -1302,7 +1344,9 @@
           "ortho_convergence": 0
         },
         "Flat": {
-          "enable": 0
+          "enable": 0,
+          "pixel_art": 1,
+          "pixel_filter": 2
         }
       },
       "status": "working",
@@ -1397,7 +1441,9 @@
           "plane_size": 1.8,
           "plane_height": 1.8,
           "sprite_min": -0.25,
-          "screen_batch": 1
+          "screen_batch": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2
         },
         "Targets": {
           "aspect_tolerance": 0.35
@@ -1446,7 +1492,9 @@
           "enable": 1,
           "rule": "order",
           "depth_screen": 0.3,
-          "snap_pixels": 1
+          "snap_pixels": 1,
+          "pixel_art": 1,
+          "pixel_filter": 2
         }
       },
       "status": "working",

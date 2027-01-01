@@ -107,14 +107,15 @@ namespace Flato3D
                              ", engine " + string.Join("/", Json.Arr(g.Candidate, "engine")) + ", 4K " + Json.Str(g.Candidate, "uhd"));
             s.AppendLine("install state: " + Setup.Status(gameDir));
             var rec = Recommend.For(g, exe);
-            s.AppendLine("pre-selection: depth " + (rec.Flat ? rec.Rule : "plain stereo") + " (" + rec.RuleWhy + ") | output " + rec.Output + " (" + rec.OutputWhy +
+            s.AppendLine("pre-selection: depth " + (rec.Flat ? rec.Rule : rec.Ortho ? "ortho" : "plain stereo") + " (" + rec.RuleWhy + ") | output " + rec.Output + " (" + rec.OutputWhy +
                          ") | upscale " + (rec.Upscale ? 1 : 0) + " (" + rec.UpscaleWhy + ")");
             string ini = gameDir == null ? null : Path.Combine(gameDir, "OGL3D.ini");
             if (ini != null && File.Exists(ini))
             {
                 string t = File.ReadAllText(ini, Encoding.UTF8);
                 var keys = new[] { "Stereo/separation", "Stereo/convergence", "Stereo/output", "Flat/enable", "Flat/rule", "Flat/depth_top", "Flat/depth_screen",
-                                   "Flat/group", "Flat/screen_batch", "Flat/cache_scale", "Flat/cache_ss", "Flat/pixel_filter", "Flat/silhouette", "Display/upscale", "Display/swap_interval" };
+                                   "Flat/group", "Flat/screen_batch", "Flat/cache_scale", "Flat/cache_ss", "Flat/pixel_art", "Flat/pixel_filter",
+                                   "Flat/scene_width", "Flat/scene_height", "Flat/silhouette", "Display/upscale", "Display/swap_interval" };
                 s.AppendLine("OGL3D.ini: " + string.Join(", ", keys.Select(k => { var p = k.Split('/'); return k + "=" + (Setup.IniGet(t, p[0], p[1]) ?? "-"); })));
             }
             s.AppendLine("installer: " + AppInfo.Version + " (" + AppInfo.Date + "), built " + File.GetLastWriteTime(Process.GetCurrentProcess().MainModule.FileName).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) +

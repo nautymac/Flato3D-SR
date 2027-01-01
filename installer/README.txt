@@ -9,9 +9,10 @@ https://github.com/nautymac/Flato3D-SR
    설치하면 목록에 계속 나오고, 해 본 뒤 [상태 보고]를 하면 프로필로 만들어집니다.
 3. 출력(SR 디스플레이(Acer, Samsung) / 좌우 SBS / 위아래)과 분리값을 정하고 [설치]를 누릅니다.
    게임이 기본 해상도(예: 4K)를 못 쓰거나 글씨가 너무 작으면 [업스케일]을 켜고, 게임은 1920×1080으로 둡니다.
-   Door Kickers: Action Squad의 저해상도 장면에는 [레이어 해상도] 4×와 [도트 보정] 보통을 권장합니다.
-   프레임이 느려지면 2×로 낮추세요. 확대와 보정을 끄려면 원본과 끄기를 선택한 뒤 [설치]로 적용합니다.
-   바닥과 벽의 흰 틈을 줄이려면 분리값 4.51%와 프로필의 snap_pixels = 1, order_curve = 1.4를 함께 사용하세요.
+   픽셀 아트 프로필이 있는 게임은 [도트 보정]이 기본으로 보통입니다. 각 눈의 픽셀 경계를 부드럽게 합니다.
+   [내부 해상도]가 활성화된 게임은 2× 또는 4×로 장면을 그려 입체 깊이를 더 세밀하게 표현할 수 있습니다.
+   프레임이 느려지면 배율을 낮추세요. 변경 후 [설치]를 누르면 다음에 다시 설치할 때도 선택한 값이 유지됩니다.
+   Door Kickers: Action Squad에서는 분리값 4.51%와 프로필의 snap_pixels = 1, order_curve = 1.4가 바닥과 벽의 흰 틈을 줄입니다.
 4. 게임을 평소처럼 실행합니다. Ctrl+F3/F4 분리값, Ctrl+F5/F6 화면 위치, Ctrl+F7 저장, Ctrl+T 3D 켜기/끄기.
    Ctrl+] 또는 게임패드 L1+R1+A: 추천 깊이로 한 단계씩 넘어갑니다. 프로필의 분리값을 가운데로 60·80·100·120·140%
    다섯 단계를 돌며, 고른 값은 자동으로 저장됩니다.
@@ -46,9 +47,10 @@ Direct3D 12, Vulkan, 완성 화면 한 장만 내는 게임(DOSBox, ScummVM, 에
    the list, and a [Report status] after playing turns them into a profile.
 3. Pick the output (SR display (Acer, Samsung) / side by side / top and bottom) and the separation, then [Install].
    If the game cannot use the native resolution (e.g. 4K) or its text is too small, tick [Upscale] and set the game to 1920x1080.
-   For Door Kickers: Action Squad, try 4× layer resolution and Medium pixel smoothing. Use 2× if frame rate drops.
-   To disable enlargement and smoothing, choose Original and Off, then click Install.
-   To reduce floor and wall seams, use 4.51% separation with snap_pixels = 1 and order_curve = 1.4 from the profile.
+   Pixel art profiles default to Medium pixel smoothing to soften pixel edges in each eye.
+   When Internal resolution is available, choose 2× or 4× for finer depth steps. Lower it if the frame rate drops.
+   Click Install to apply the changes. The installer keeps these choices when you reinstall.
+   In Door Kickers: Action Squad, 4.51% separation with snap_pixels = 1 and order_curve = 1.4 reduces floor and wall seams.
 4. Start the game as usual. Ctrl+F3/F4 separation, Ctrl+F5/F6 screen plane, Ctrl+F7 save, Ctrl+T 3D on/off.
    Ctrl+] or controller L1+R1+A: the next recommended depth. Five steps, 60/80/100/120/140% of the profile's
    separation (the profile's value in the middle); the value picked is saved by itself.

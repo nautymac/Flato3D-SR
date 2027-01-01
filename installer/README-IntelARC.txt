@@ -14,6 +14,9 @@ Flato3D-SR 설치기의 Intel Arc 모드 안내입니다. 3D One 노트북처럼
    등록합니다(Program Files라 관리자 권한 확인 창이 뜹니다). AstraDepth3D는 켜질 때만 목록을 읽으므로, 설치한 뒤
    [AstraDepth3D 재시작]을 한 번 누릅니다(설치기가 물어보기도 합니다).
    게임이 기본 해상도(예: 2560×1600)를 못 쓰거나 글씨가 너무 작으면 [업스케일]을 켜고, 게임은 1920×1080으로 둡니다.
+   픽셀 아트 프로필이 있는 게임은 [도트 보정]이 기본으로 보통입니다. 각 눈의 픽셀 경계를 부드럽게 합니다.
+   [내부 해상도]가 활성화된 게임은 2× 또는 4×로 장면을 그려 입체 깊이를 더 세밀하게 표현할 수 있습니다.
+   프레임이 느려지면 배율을 낮추세요. 변경 후 [설치]를 누르면 다음에 다시 설치할 때도 선택한 값이 유지됩니다.
 4. 게임을 전체 화면으로 실행하고 AstraDepth3D의 3D 단축키로 3D를 켭니다. 화면이 좌우로 나뉘어 보이면 AstraDepth3D가
    아직 이 게임을 모르는 것입니다(재시작 안 함, 또는 등록 실패: 설치기의 게임 정보에 표시됨).
    Ctrl+F3/F4 분리값, Ctrl+F5/F6 화면 위치, Ctrl+F7 저장, Ctrl+T Flato3D 3D 켜기/끄기(끄면 평면 그림이 되므로 그때는
@@ -50,6 +53,9 @@ the lenticular panel. If the mode is detected wrongly, choose Intel Arc (3D One)
    only when it starts: press [Restart AstraDepth3D] once after installing (the installer offers it as well).
    If the game cannot use the native resolution (e.g. 2560x1600) or its text is too small, tick [Upscale] and set
    the game to 1920x1080.
+   Pixel art profiles default to Medium pixel smoothing to soften pixel edges in each eye.
+   When Internal resolution is available, choose 2× or 4× for finer depth steps. Lower it if the frame rate drops.
+   Click Install to apply the changes. The installer keeps these choices when you reinstall.
 4. Run the game full screen and turn 3D on with AstraDepth3D's hotkey. If the screen stays split in two halves,
    AstraDepth3D does not know this game yet (not restarted, or the registration failed: the installer's game info
    says so).

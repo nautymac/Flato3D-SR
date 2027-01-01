@@ -6,6 +6,8 @@
 
 새 게임을 작업하거나 수정 후 회귀를 확인할 때 쓰는 도구입니다. Python 스크립트는 Pillow와 numpy가 필요합니다.
 
+Windows에서 `python -B tools/analysis/pixel_smoke.py test-backups/smoke --arch x64 --scale 3`을 실행하면 숨겨진 OpenGL 창에서 빌드한 래퍼를 검사합니다. x86과 x64 각각에서 배율 1, 2, 3으로 720p, 1440p, 4K를 확인하세요. 합성 패턴으로 좌우 분리, 직선 보존, 보정 강도, 같은 프레임의 원본 덤프를 검사하며 MSVC가 필요합니다.
+
 ## 새 게임 분석 순서
 
 1. 게임 폴더의 `OGL3D.ini`에서 `output = sbs`로 둡니다. `[Debug] trace_steps = 1`도 켭니다.
