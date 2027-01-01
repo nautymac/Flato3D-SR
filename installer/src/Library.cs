@@ -9,6 +9,9 @@ using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 using Microsoft.Win32;
 
+[assembly: System.Reflection.AssemblyFileVersion(Flato3D.AppInfo.Version)]
+[assembly: System.Reflection.AssemblyInformationalVersion(Flato3D.AppInfo.Version)]
+
 namespace Flato3D
 {
     static class L
@@ -21,7 +24,7 @@ namespace Flato3D
     // package after it. Every GitHub release gets a new version (raise both before packaging it).
     static class AppInfo
     {
-        public const string Version = "0.3.7-pixel.2";
+        public const string Version = "0.3.7";
         public const string Date = "2027-01-02";
         // One package for both kinds of PC; the folder and zip are named after it.
         public const string Package = "Flato3D-SR";

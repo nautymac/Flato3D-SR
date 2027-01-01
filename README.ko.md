@@ -10,7 +10,9 @@ Flato3D는 평면 2D 게임(픽셀 아트, 손그림)에 실제 입체 깊이를
 
 설치된 SR 런타임을 통해 렌티큘러 SR 패널(Acer SpatialLabs, Leia SR 디스플레이)용으로 위빙합니다. SR 출력은 끌 수 있습니다. 끄면 SBS나 상하 출력으로 다른 3D 디스플레이에서도 쓸 수 있습니다.
 
-상태: 초기 단계입니다. 열한 게임이 동작하며, 자세한 내용은 [data/GAMES.ko.md](data/GAMES.ko.md)에 있습니다. 플레이어 보고와 게임별 상태: [STATUS.ko.md](STATUS.ko.md) (설치기의 상태 보고로 자동 갱신).
+[최신 설치 패키지 다운로드](https://github.com/nautymac/Flato3D-SR/releases/latest). **Assets**에서 `Flato3D-SR-<버전>.zip`을 선택하세요.
+
+아래 표는 지원 게임의 예시입니다. 다른 게임과 알려진 문제는 [게임별 안내](data/GAMES.ko.md)와 [사용자 보고가 반영된 상태 목록](STATUS.ko.md)에서 확인하세요.
 
 | 게임 | API | 경로 | 깊이 규칙 |
 | --- | --- | --- | --- |
@@ -54,7 +56,7 @@ Flato3D는 평면 2D 게임(픽셀 아트, 손그림)에 실제 입체 깊이를
 
 ## 사용법
 
-릴리스 페이지에서 패키지를 받아 아무 곳에나 풀고 `Flato3DInstaller.exe`를 실행합니다. Windows 10/11에 기본으로 있는 .NET Framework 4.x로 동작합니다.
+[릴리스 패키지](https://github.com/nautymac/Flato3D-SR/releases/latest)를 받아 압축을 풀고 `Flato3DInstaller.exe`를 실행합니다. Windows 10/11에 기본으로 있는 .NET Framework 4.x로 동작합니다.
 
 1. **게임** 탭에 Steam과 Heroic(Epic, GOG)에 설치된 게임이 나옵니다. 청록색은 시험을 마친 프로필이 있는 게임이고, 나머지는 후보 목록의 예상이 함께 표시됩니다. Flato3D로 할 수 있는 게임만 나옵니다. 목록에 없는 게임(다른 스토어, 직접 설치, 조사에서 빠진 게임)은 **게임 추가 (exe 고르기)**로 exe를 고릅니다. 설치하면 목록에 계속 나오고, 해 본 뒤 **상태 보고**를 하면 프로필로 만들어집니다.
 2. 게임을 고르면 exe를 읽어 32/64비트와 경로(OpenGL, 또는 WineD3D를 거치는 Direct3D 8/9, 10/11)를 정합니다. 깊이 방식, 출력, 업스케일도 게임 정보로 미리 고르고 근거를 보여 줍니다.

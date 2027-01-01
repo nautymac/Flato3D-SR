@@ -10,7 +10,9 @@ Flato3D gives flat 2D games, pixel art or hand-drawn, real stereo depth. A flat 
 
 The picture is woven for lenticular SR panels (Acer SpatialLabs, Leia SR displays) through the installed SR runtime. The SR output can be turned off: side-by-side and top-and-bottom work with any other 3D display.
 
-Status: early. Eleven games work, see [data/GAMES.md](data/GAMES.md). Players' reports and each game's state: [STATUS.md](STATUS.md) (updated automatically from the installer's status reports).
+[Download the latest installer package](https://github.com/nautymac/Flato3D-SR/releases/latest). Choose the `Flato3D-SR-<version>.zip` asset under **Assets**.
+
+The table below shows examples. See [game notes](data/GAMES.md) and the [live status list](STATUS.md) for other games, known issues and player reports.
 
 | Game | API | Route | Depth rule |
 | --- | --- | --- | --- |
@@ -54,7 +56,7 @@ Clone with `git clone --recursive https://github.com/nautymac/Flato3D-SR`.
 
 ## Using it
 
-Download the package from the releases page, unpack it anywhere and run `Flato3DInstaller.exe` (Windows 10/11, .NET Framework 4.x, which Windows includes).
+Extract the [release package](https://github.com/nautymac/Flato3D-SR/releases/latest) and run `Flato3DInstaller.exe` (Windows 10/11, .NET Framework 4.x, which Windows includes).
 
 1. The **Games** tab lists the games installed through Steam and Heroic (Epic, GOG). Teal ones have a tested profile; the others show what the candidate list expects. Only games Flato3D can do are listed. A game that is not listed (another store, a standalone install, a game the survey missed): **Add a game (choose its exe)...**. Once installed it stays in the list, and a **Report status** after playing turns it into a profile.
 2. Choosing a game detects 32/64-bit and the route (OpenGL, or Direct3D 8/9 or 10/11 through WineD3D) from the exe. The depth rule, the output and upscale are pre-selected from what is known about the game, with the reason shown:
