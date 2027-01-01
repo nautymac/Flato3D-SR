@@ -21,8 +21,8 @@ namespace Flato3D
     // package after it. Every GitHub release gets a new version (raise both before packaging it).
     static class AppInfo
     {
-        public const string Version = "0.3.6";
-        public const string Date = "2026-12-01";
+        public const string Version = "0.3.7-dkas.1";
+        public const string Date = "2027-01-01";
         // One package for both kinds of PC; the folder and zip are named after it.
         public const string Package = "Flato3D-SR";
         // The mode is chosen when the installer starts (Mode in SystemCheck.cs): Intel Arc mode (the 3D One: side by
@@ -334,7 +334,16 @@ namespace Flato3D
         public string Output = "auto", Rule = "order";
         public bool Upscale, Flat = true;
         public double Separation = 25;
+        public int CacheSS = 1, PixelFilter;
         public string OutputWhy = "", UpscaleWhy = "", RuleWhy = "";
+
+        // An older install can lack either key. In that case keep the profile's suggestion.
+        public void ReadLayerSettings(string scale, string filter)
+        {
+            int n;
+            if (int.TryParse(scale, out n) && (n == 1 || n == 2 || n == 4)) CacheSS = n;
+            if (int.TryParse(filter, out n) && n >= 0 && n <= 3) PixelFilter = n;
+        }
     }
 
     static class Recommend
@@ -358,6 +367,7 @@ namespace Flato3D
 
             string sep = Json.Str(stereo, "separation");
             if (sep != null) r.Separation = double.Parse(sep, System.Globalization.CultureInfo.InvariantCulture);
+            r.ReadLayerSettings(Json.Str(flat, "cache_ss"), Json.Str(flat, "pixel_filter"));
 
             // depth: adventure games stand sprites on their feet, the rest go by drawing order (games with real
             // depth are not done here: Geo Gaming Hub)

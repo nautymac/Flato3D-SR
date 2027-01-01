@@ -151,6 +151,9 @@ namespace Flato3D
         readonly TextBox exeBox = new TextBox(), logBox = new TextBox(), candFilter = new TextBox();
         readonly Label info = new Label();
         readonly ComboBox routeBox = new ComboBox(), outputBox = new ComboBox(), modeBox = new ComboBox();
+        readonly ComboBox cacheBox = new ComboBox(), filterBox = new ComboBox();
+        static readonly int[] CacheScales = { 1, 2, 4 };
+        Recommendation initialSettings;
         readonly NumericUpDown sepBox = new NumericUpDown();
         readonly Button installBtn = new Button(), removeBtn = new Button(), runBtn = new Button(), folderBtn = new Button(), logBtn = new Button(), reportBtn = new Button(), defenderBtn = new Button(),
                         astraBtn = new Button();
@@ -278,8 +281,8 @@ namespace Flato3D
                 outputBox.Items.AddRange(new object[] { L.T("SR 디스플레이 (Acer, Samsung)", "SR display (Acer, Samsung)"), L.T("좌우 SBS", "Side by side"), L.T("위아래", "Top and bottom") });
             sepBox.Minimum = 1;
             sepBox.Maximum = 200;
-            sepBox.DecimalPlaces = 1;
-            sepBox.Width = P(70);
+            sepBox.DecimalPlaces = 2;
+            sepBox.Width = P(76);
             upscaleBox.Text = L.T("업스케일", "Upscale");
             upscaleBox.AutoSize = true;
             upscaleBox.Padding = new Padding(P(12), P(4), 0, 0);
@@ -290,6 +293,23 @@ namespace Flato3D
                 new Label { Text = L.T("출력:", "Output:"), AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, outputBox,
                 new Label { Text = L.T("분리값(%):", "Separation (%):"), AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, sepBox,
                 upscaleBox });
+
+            var layers = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
+            cacheBox.DropDownStyle = filterBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            cacheBox.Width = filterBox.Width = P(108);
+            cacheBox.AccessibleName = L.T("레이어 해상도", "Layer resolution");
+            filterBox.AccessibleName = L.T("도트 보정", "Pixel smoothing");
+            cacheBox.Items.AddRange(new object[] { L.T("원본", "Original"), "2×", "4×" });
+            filterBox.Items.AddRange(new object[] { L.T("끄기", "Off"), L.T("약하게", "Low"), L.T("보통", "Medium"), L.T("강하게", "High") });
+            tips.SetToolTip(cacheBox, L.T("저해상도 레이어를 더 크게 그려 깊이 차이를 세밀하게 표현합니다. 배율이 높을수록 GPU 메모리를 더 씁니다.",
+                                          "Render low-resolution layers at a larger size for finer depth steps. Higher settings use more GPU memory."));
+            tips.SetToolTip(filterBox, L.T("입체 화면을 합치기 전에 양쪽 눈의 레이어에서 도트 경계를 부드럽게 합니다.",
+                                           "Smooth pixel edges in each eye's layers before stereo output."));
+            layers.Controls.AddRange(new Control[] {
+                new Label { Text = cacheBox.AccessibleName, AutoSize = true, Padding = new Padding(0, P(6), 0, 0) }, cacheBox,
+                new Label { Text = filterBox.AccessibleName, AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) }, filterBox,
+                new Label { Text = L.T("저해상도 2D 레이어용입니다. 변경 후 [설치]를 누르세요.", "For low-resolution 2D layers. Click Install to apply."),
+                            AutoSize = true, Padding = new Padding(P(12), P(6), 0, 0) } });
 
             var row3 = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
             installBtn.Text = L.T("설치", "Install");
@@ -357,12 +377,14 @@ namespace Flato3D
             bottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             bottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             bottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            bottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             bottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             bottom.Controls.Add(info, 0, 0);
             bottom.Controls.Add(row1, 0, 1);
             bottom.Controls.Add(row2, 0, 2);
-            bottom.Controls.Add(row3, 0, 3);
-            bottom.Controls.Add(logBox, 0, 4);
+            bottom.Controls.Add(layers, 0, 3);
+            bottom.Controls.Add(row3, 0, 4);
+            bottom.Controls.Add(logBox, 0, 5);
 
             t.Controls.Add(games);
             t.Controls.Add(bottom);
@@ -558,6 +580,7 @@ namespace Flato3D
         void EnableActions(bool on)
         {
             foreach (Control c in new Control[] { installBtn, removeBtn, runBtn, folderBtn, logBtn, reportBtn, defenderBtn, routeBox, outputBox, sepBox, upscaleBox }) c.Enabled = on;
+            cacheBox.Enabled = filterBox.Enabled = on && initialSettings.Flat;
         }
 
         void ShowGame(Game g, string exe)
@@ -570,6 +593,9 @@ namespace Flato3D
             string arch = currentExe == null ? "?" : Pe.Arch(currentExe) ?? "?";
             var rec = Recommend.For(g, currentExe);
             ApplyInstalled(rec, currentExe);
+            initialSettings = rec;
+            cacheBox.SelectedIndex = Array.IndexOf(CacheScales, rec.CacheSS);
+            filterBox.SelectedIndex = rec.PixelFilter;
             sepBox.Value = (decimal)Math.Max(1, Math.Min(200, rec.Separation));
             int oi = Array.IndexOf(Outputs, rec.Output);
             outputBox.SelectedIndex = oi < 0 ? 0 : oi;
@@ -650,6 +676,7 @@ namespace Flato3D
             if (Array.IndexOf(Outputs, o) >= 0) { rec.Output = o; rec.OutputWhy = installed; }
             string u = Setup.IniGet(text, "Display", "upscale");
             if (u != null) { rec.Upscale = u == "1"; rec.UpscaleWhy = installed; }
+            rec.ReadLayerSettings(Setup.IniGet(text, "Flat", "cache_ss"), Setup.IniGet(text, "Flat", "pixel_filter"));
         }
 
         void BrowseExe()
@@ -698,6 +725,12 @@ namespace Flato3D
         {
             if (current == null || currentExe == null) return;
             var o = new Options { Output = Outputs[Math.Max(0, outputBox.SelectedIndex)], Separation = (double)sepBox.Value, Upscale = upscaleBox.Checked };
+            // Pass only edits. An unchanged control must not overwrite settings saved by a game since selection.
+            o.SeparationChanged = o.Separation != Math.Max(1, Math.Min(200, initialSettings.Separation));
+            if (cacheBox.Enabled && CacheScales[cacheBox.SelectedIndex] != initialSettings.CacheSS)
+                o.CacheSS = CacheScales[cacheBox.SelectedIndex];
+            if (filterBox.Enabled && filterBox.SelectedIndex != initialSettings.PixelFilter)
+                o.PixelFilter = filterBox.SelectedIndex;
             string route = Routes[Math.Max(0, routeBox.SelectedIndex)];
             if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(currentExe)).Length > 0)
             {

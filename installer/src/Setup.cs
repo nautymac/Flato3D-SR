@@ -15,6 +15,8 @@ namespace Flato3D
     {
         public string Output = "auto";   // auto (SR display) | sbs | tab
         public double Separation = 25;
+        public bool SeparationChanged;
+        public int? CacheSS, PixelFilter; // null keeps profile or installed values
         public bool Upscale;             // [Display] upscale: the game renders at a lower resolution, shown at the native one
     }
 
@@ -202,7 +204,7 @@ namespace Flato3D
                 log.AppendLine(L.T("복사: ", "copied: ") + kv.Value + " (" + arch + ")");
             }
 
-            // OGL3D.ini: kept when it is already ours (values saved in game with Ctrl+F7); only the output follows the choice
+            // OGL3D.ini: keep in-game edits on reinstallation unless overridden in the installer.
             string ini = Path.Combine(dir, "OGL3D.ini");
             // (or one with a [Flat] section: a Flato3D setup made by hand before the installer)
             bool keep = File.Exists(ini) && (added.Any(a => string.Equals((string)a, "OGL3D.ini", StringComparison.OrdinalIgnoreCase)) ||
@@ -228,7 +230,6 @@ namespace Flato3D
                 foreach (var sec in Json.Obj(g.Profile, "ini") ?? new Dictionary<string, object>())
                     foreach (var kv in (Dictionary<string, object>)sec.Value)
                         text = IniSet(text, sec.Key, kv.Key, Convert.ToString(kv.Value, CultureInfo.InvariantCulture));
-                text = IniSet(text, "Stereo", "separation", o.Separation.ToString("0.##", CultureInfo.InvariantCulture));
                 if (File.Exists(ini) && !backups.Contains("OGL3D.ini"))
                 {
                     Directory.CreateDirectory(bdir);
@@ -251,16 +252,19 @@ namespace Flato3D
                         var oldSec = Json.Obj(before, sec.Key);
                         object old = oldSec != null && oldSec.ContainsKey(kv.Key) ? oldSec[kv.Key] : null;
                         if (k == "Stereo.output") continue;   // follows the choice below
-                        if (before == null ? tuned : old != null && Convert.ToString(old, CultureInfo.InvariantCulture) == v) continue;
+                        if (k == "Flat.cache_ss" || k == "Flat.pixel_filter")
+                        {
+                            if (IniGet(text, sec.Key, kv.Key) != null) continue;
+                        }
+                        else if (before == null ? tuned : old != null && Convert.ToString(old, CultureInfo.InvariantCulture) == v) continue;
                         text = IniSet(text, sec.Key, kv.Key, v);
                         log.AppendLine(L.T("프로필 변경 반영: ", "profile change applied: ") + "[" + sec.Key + "] " + kv.Key + " = " + v);
                     }
             }
             if (Json.Obj(g.Profile, "ini") != null) man["profile_ini"] = Json.Obj(g.Profile, "ini");
-            text = IniSet(text, "Stereo", "output", o.Output);
-            text = IniSet(text, "Display", "upscale", o.Upscale ? "1" : "0");
+            text = ApplyOptions(text, o, keep);
             File.WriteAllText(ini, text, new UTF8Encoding(true));
-            log.AppendLine((keep ? L.T("OGL3D.ini 유지 (출력, 업스케일만 변경): ", "kept OGL3D.ini (output, upscale changed): ") : L.T("OGL3D.ini 작성: ", "wrote OGL3D.ini: ")) +
+            log.AppendLine((keep ? L.T("OGL3D.ini 갱신: ", "updated OGL3D.ini: ") : L.T("OGL3D.ini 작성: ", "wrote OGL3D.ini: ")) +
                            "output = " + o.Output + ", upscale = " + (o.Upscale ? "1" : "0"));
 
             // the game's own settings file (AGS: acsetup.cfg driver=OGL, render_at_screenres=1); the old values
@@ -511,6 +515,18 @@ namespace Flato3D
         static string DefaultRule(Game g)
         {
             return Json.Str(g.Candidate, "depth_rule") == "feet_y" ? "feet" : "order";
+        }
+
+        internal static string ApplyOptions(string text, Options o, bool keep)
+        {
+            if (!keep || o.SeparationChanged)
+                text = IniSet(text, "Stereo", "separation", o.Separation.ToString("0.##", CultureInfo.InvariantCulture));
+            if (o.CacheSS.HasValue)
+                text = IniSet(text, "Flat", "cache_ss", o.CacheSS.Value.ToString(CultureInfo.InvariantCulture));
+            if (o.PixelFilter.HasValue)
+                text = IniSet(text, "Flat", "pixel_filter", o.PixelFilter.Value.ToString(CultureInfo.InvariantCulture));
+            text = IniSet(text, "Stereo", "output", o.Output);
+            return IniSet(text, "Display", "upscale", o.Upscale ? "1" : "0");
         }
 
         // Value of key in [section], or null.

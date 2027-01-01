@@ -64,7 +64,8 @@ The diagonal line that showed for a while had nothing to do with vsync. It came 
 
 **Door Kickers: Action Squad**: The whole level is first drawn into a 1024×1024 cache (an area of about 416×234), so this cache is promoted to stereo. `cache_scale = 0.406` is used. The game toggles its fps statistics with F5; the wrapper's hotkeys are kept from reaching the game.
 
-- To do: the cache resolution makes the depth steps coarse. The plan is to have the cache drawn larger.
+- The local 2027-01-01 test build uses `cache_ss = 4` to draw the scene into a 4096×4096 cache per eye. `pixel_filter = 2` smooths colour edges. Lighting data stays in its own region and the filter skips the HUD. Lower the scale to 2 for less GPU load, or choose 1 and 0 to restore the old rendering.
+- In 03_07 Cold Exposure an intermittent vertical white seam about 160 display pixels tall appeared below the crates in one eye. With `snap_pixels = 1` the tiles in each group moved together, closing the floor seam but exposing a wall seam. Adding `order_curve = 1.4` closed both at the same location across three pre-weave pairs and 158 SR display samples at separation 4.51% and screen plane 1.42. Other scenes and separations still need checking.
 - To do: now and then the game stops for about 100 seconds right after starting (frame 3). Seen in automated launches of both DK and Huntdown, mostly on the first launch after replacing the DLLs. Shader compilation is not the cause (43 ms even with the cache cleared). The cause is still unknown.
 
 **FRAMED Collection**: The game sets glScissor for every draw, so `screen_batch = 0` is set. Otherwise the whole screen is treated as UI. The comic panels are built from repeated (frame, picture) pairs, so they are grouped into the same layer and the panels sit side by side on one plane.

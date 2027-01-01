@@ -15,6 +15,7 @@ These tools are used when working on a new game, or when checking for regression
    - `OGL3D_stepNNNNN_DDD.bmp`: the render target at the end of each draw
 3. Analyse the dump with the tools below.
    - `dispmap.py`: a map of disparity (px) per block. Shows whether the layers really separated.
+   - Run `python sbs_metrics.py before.bmp after.bmp` on the same scene to compare disparity and edge transitions. Regular dumps halve each eye in both axes, so the default scale of 2 reports disparity in output pixels. The tool rejects flat and ambiguous matches. The number of disparity bins need not equal the number of layers.
    - `sheet.py`: gathers the per-draw images into one sheet. Shows which draw draws what.
    - `eyes.py`: makes an anaglyph and a small SBS image.
 4. Check the following in the log.

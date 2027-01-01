@@ -147,7 +147,11 @@
           "plane_height": 0,
           "sprite_min": 0,
           "screen_batch": 1,
-          "cache_scale": 0.406
+          "cache_scale": 0.406,
+          "cache_ss": 4,
+          "pixel_filter": 2,
+          "snap_pixels": 1,
+          "order_curve": 1.4
         }
       },
       "status": "working",
@@ -155,13 +159,14 @@
       "notes": [
         "The loader (version.dll) is required: Steam's overlay maps the system d3d9 early and the exe has no GetProcAddress import.",
         "WineD3D CSMT off (registry key): with it on, the title -> menu step deadlocked under the NVIDIA DXGI-layered present.",
-        "The level is drawn at about 416x234 into a 1024x1024 cache (left half colour, right half normals), then scaled to the screen: the cache is made stereo (layer cache), cache_scale = 416/1024.",
+        "The game draws the level in part of a 1024x1024 cache (left half colour, right half normals). The wrapper renders that pass at 4x per axis for each eye. Keep cache_scale = 416/1024 for the displacement ratio.",
+        "Mission 03_07: snap_pixels keeps adjacent sprite quads together. order_curve 1.4 keeps the two tile batches on the same step in the tested scene. Check both eyes for intermittent floor and wall seams after changing separation.",
         "F5 toggles the game's frame statistics; our hotkeys are kept from the game ([Keys] swallow = 1).",
         "separation and depth_screen are the user's own settings.",
         "Only a target drawn into in the same frame becomes a layer cache (WineD3D also attaches atlases to its own framebuffers for uploads)."
       ],
       "known_issues": [
-        "Depth inside the low-resolution cache moves in cache pixels (about 9 screen px per step): only a few depth levels. Planned: render the cache larger.",
+        "At cache_ss = 1 depth moves in coarse cache pixels. The enlarged targets improve placement precision, but cannot add artwork detail. Use 2 instead of 4 to reduce GPU memory use.",
         "Now and then (seen in automated launches of DK and Huntdown, mostly the first one after replacing the DLLs) the game stops after frame 3 for about 100 s, the render thread waiting inside the NVIDIA driver under WineD3D. Not shader compilation (the program links in 43 ms on a cold cache). Cause unknown."
       ],
       "test": {
