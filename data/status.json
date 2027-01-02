@@ -182,6 +182,22 @@
    "reports": []
   },
   {
+   "game": "Dex",
+   "steam": "269650",
+   "profile": null,
+   "profile_status": null,
+   "status": "works",
+   "works": 1,
+   "issues": 0,
+   "broken": 0,
+   "updated": "2027-01-02",
+   "note": "Adds some really nice depth effects. Only slight problems here and there.",
+   "open_problems": [],
+   "reports": [
+    9
+   ]
+  },
+  {
    "game": "Door Kickers: Action Squad",
    "steam": "686200",
    "profile": "door-kickers-action-squad",

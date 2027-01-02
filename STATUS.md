@@ -4,7 +4,7 @@ Built automatically. **Profile** is the state of the developer's setup for the g
 
 Report with the installer's **[Report status]** button or the [form](https://github.com/nautymac/Flato3D-SR/issues/new?template=status_report.yml). A problem report that has been handled is closed and no longer counts; a game whose problem reports are all handled shows 🔧 handled.
 
-31 games · 7 reports · 한국어: [STATUS.ko.md](STATUS.ko.md)
+32 games · 8 reports · 한국어: [STATUS.ko.md](STATUS.ko.md)
 
 | Game | Profile | Players | Reports | Open problems | Latest note | Issues |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@ Report with the installer's **[Report status]** button or the [form](https://git
 | [Broforce](https://store.steampowered.com/app/274190) | 🔵 working | - | - | - | - | - |
 | [Crypt of the NecroDancer](https://store.steampowered.com/app/247080) | - | ❌ Does not work (2027-01-02) | ❌ 1 | [#8](https://github.com/nautymac/Flato3D-SR/issues/8) | 3D doesn't activate | [#8](https://github.com/nautymac/Flato3D-SR/issues/8) |
 | [Dead Cells](https://store.steampowered.com/app/588650) | 🔵 working | - | - | - | - | - |
+| [Dex](https://store.steampowered.com/app/269650) | - | ✅ Works (2027-01-02) | ✅ 1 | - | Adds some really nice depth effects. Only slight problems here and there. | [#9](https://github.com/nautymac/Flato3D-SR/issues/9) |
 | [Door Kickers: Action Squad](https://store.steampowered.com/app/686200) | 🔵 working | - | - | - | - | - |
 | [FRAMED Collection (FRAMED, FRAMED 2)](https://store.steampowered.com/app/322450) | ✅ confirmed | - | - | - | - | - |
 | [Guns, Gore and Cannoli 2](https://store.steampowered.com/app/525510) | ✅ confirmed | - | - | - | - | - |

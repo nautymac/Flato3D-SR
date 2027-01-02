@@ -4,7 +4,7 @@
 
 보고는 설치기의 **[상태 보고]** 버튼이나 [양식](https://github.com/nautymac/Flato3D-SR/issues/new?template=status_report.yml)으로 합니다. 처리한 문제 보고는 이슈를 닫고 상태에서 빠집니다. 문제 보고가 모두 처리된 게임은 🔧 처리됨으로 표시됩니다.
 
-게임 31개 · 보고 7건 · English: [STATUS.md](STATUS.md)
+게임 32개 · 보고 8건 · English: [STATUS.md](STATUS.md)
 
 | 게임 | 프로필 | 플레이어 상태 | 보고 | 열린 문제 | 최근 메모 | 이슈 |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [Broforce](https://store.steampowered.com/app/274190) | 🔵 동작 | - | - | - | - | - |
 | [Crypt of the NecroDancer](https://store.steampowered.com/app/247080) | - | ❌ 안 됨 (2027-01-02) | ❌ 1 | [#8](https://github.com/nautymac/Flato3D-SR/issues/8) | 3D doesn't activate | [#8](https://github.com/nautymac/Flato3D-SR/issues/8) |
 | [Dead Cells](https://store.steampowered.com/app/588650) | 🔵 동작 | - | - | - | - | - |
+| [Dex](https://store.steampowered.com/app/269650) | - | ✅ 잘 됨 (2027-01-02) | ✅ 1 | - | Adds some really nice depth effects. Only slight problems here and there. | [#9](https://github.com/nautymac/Flato3D-SR/issues/9) |
 | [Door Kickers: Action Squad](https://store.steampowered.com/app/686200) | 🔵 동작 | - | - | - | - | - |
 | [FRAMED Collection (FRAMED, FRAMED 2)](https://store.steampowered.com/app/322450) | ✅ 확인됨 | - | - | - | - | - |
 | [Guns, Gore and Cannoli 2](https://store.steampowered.com/app/525510) | ✅ 확인됨 | - | - | - | - | - |
