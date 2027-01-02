@@ -4,7 +4,7 @@
 
 보고는 설치기의 **[상태 보고]** 버튼이나 [양식](https://github.com/nautymac/Flato3D-SR/issues/new?template=status_report.yml)으로 합니다. 처리한 문제 보고는 이슈를 닫고 상태에서 빠집니다. 문제 보고가 모두 처리된 게임은 🔧 처리됨으로 표시됩니다.
 
-게임 34개 · 보고 10건 · English: [STATUS.md](STATUS.md)
+게임 35개 · 보고 11건 · English: [STATUS.md](STATUS.md)
 
 | 게임 | 프로필 | 플레이어 상태 | 보고 | 열린 문제 | 최근 메모 | 이슈 |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@
 | [Rocketbirds: Hardboiled Chicken](https://store.steampowered.com/app/215510) | 🔵 동작 | - | - | - | - | - |
 | [Samorost 2](https://store.steampowered.com/app/40720) | ✅ 확인됨 | - | - | - | - | - |
 | [Shank](https://store.steampowered.com/app/6120) | ✅ 확인됨 | ✅ 잘 됨 (2026-10-18) | ✅ 1 | - | - | [#2](https://github.com/nautymac/Flato3D-SR/issues/2) |
+| [Shantae and the Pirate's Curse](https://store.steampowered.com/app/345820) | - | ❌ 안 됨 (2027-01-02) | ❌ 1 | [#12](https://github.com/nautymac/Flato3D-SR/issues/12) | 3D mode doesn't activate | [#12](https://github.com/nautymac/Flato3D-SR/issues/12) |
 | [Sine Mora](https://store.steampowered.com/app/207040) | - | ❌ 안 됨 (2027-01-02) | ❌ 1 | [#10](https://github.com/nautymac/Flato3D-SR/issues/10) | 3D mode activates, but there is no depth effect | [#10](https://github.com/nautymac/Flato3D-SR/issues/10) |
 | [Snufkin: Melody of Moominvalley](https://store.steampowered.com/app/1808680) | 🔵 동작 | - | - | - | - | - |
 | [Sonic Mania](https://store.steampowered.com/app/584400) | - | ❌ 안 됨 (2027-01-02) | ❌ 1 | [#11](https://github.com/nautymac/Flato3D-SR/issues/11) | 3D mode activates, but there is no depth effect | [#11](https://github.com/nautymac/Flato3D-SR/issues/11) |

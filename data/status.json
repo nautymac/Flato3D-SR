@@ -385,6 +385,24 @@
    ]
   },
   {
+   "game": "Shantae and the Pirate's Curse",
+   "steam": "345820",
+   "profile": null,
+   "profile_status": null,
+   "status": "broken",
+   "works": 0,
+   "issues": 0,
+   "broken": 1,
+   "updated": "2027-01-02",
+   "note": "3D mode doesn't activate",
+   "open_problems": [
+    12
+   ],
+   "reports": [
+    12
+   ]
+  },
+  {
    "game": "Sine Mora",
    "steam": "207040",
    "profile": null,
