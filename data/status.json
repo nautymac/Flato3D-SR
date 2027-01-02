@@ -417,6 +417,24 @@
    "reports": []
   },
   {
+   "game": "Sonic Mania",
+   "steam": "584400",
+   "profile": null,
+   "profile_status": null,
+   "status": "broken",
+   "works": 0,
+   "issues": 0,
+   "broken": 1,
+   "updated": "2027-01-02",
+   "note": "3D mode activates, but there is no depth effect",
+   "open_problems": [
+    11
+   ],
+   "reports": [
+    11
+   ]
+  },
+  {
    "game": "SteamWorld Dig",
    "steam": "252410",
    "profile": "steamworld-dig",
