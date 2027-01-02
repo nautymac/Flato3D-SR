@@ -385,6 +385,24 @@
    ]
   },
   {
+   "game": "Sine Mora",
+   "steam": "207040",
+   "profile": null,
+   "profile_status": null,
+   "status": "broken",
+   "works": 0,
+   "issues": 0,
+   "broken": 1,
+   "updated": "2027-01-02",
+   "note": "3D mode activates, but there is no depth effect",
+   "open_problems": [
+    10
+   ],
+   "reports": [
+    10
+   ]
+  },
+  {
    "game": "Snufkin: Melody of Moominvalley",
    "steam": "1808680",
    "profile": "snufkin-melody-of-moominvalley",

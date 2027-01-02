@@ -4,7 +4,7 @@ Built automatically. **Profile** is the state of the developer's setup for the g
 
 Report with the installer's **[Report status]** button or the [form](https://github.com/nautymac/Flato3D-SR/issues/new?template=status_report.yml). A problem report that has been handled is closed and no longer counts; a game whose problem reports are all handled shows 🔧 handled.
 
-32 games · 8 reports · 한국어: [STATUS.ko.md](STATUS.ko.md)
+33 games · 9 reports · 한국어: [STATUS.ko.md](STATUS.ko.md)
 
 | Game | Profile | Players | Reports | Open problems | Latest note | Issues |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Report with the installer's **[Report status]** button or the [form](https://git
 | [Rocketbirds: Hardboiled Chicken](https://store.steampowered.com/app/215510) | 🔵 working | - | - | - | - | - |
 | [Samorost 2](https://store.steampowered.com/app/40720) | ✅ confirmed | - | - | - | - | - |
 | [Shank](https://store.steampowered.com/app/6120) | ✅ confirmed | ✅ Works (2026-10-18) | ✅ 1 | - | - | [#2](https://github.com/nautymac/Flato3D-SR/issues/2) |
+| [Sine Mora](https://store.steampowered.com/app/207040) | - | ❌ Does not work (2027-01-02) | ❌ 1 | [#10](https://github.com/nautymac/Flato3D-SR/issues/10) | 3D mode activates, but there is no depth effect | [#10](https://github.com/nautymac/Flato3D-SR/issues/10) |
 | [Snufkin: Melody of Moominvalley](https://store.steampowered.com/app/1808680) | 🔵 working | - | - | - | - | - |
 | [SteamWorld Dig](https://store.steampowered.com/app/252410) | 🔵 working | - | - | - | - | - |
 | [SteamWorld Dig 2](https://store.steampowered.com/app/571310) | 🔵 working | - | - | - | - | - |
